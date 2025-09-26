@@ -1,26 +1,36 @@
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, CheckCircle } from "lucide-react";
+import { CTAAnimation } from "@/components/animations/AnimatedSVG";
+import { RippleEffect } from "@/components/animations/FloatingElements";
+import { WaveAnimation } from "@/components/animations/ParticleSystem";
 
 const CTA = () => {
   return (
-    <section className="py-24 bg-gradient-to-br from-primary to-primary-glow text-white relative overflow-hidden">
+    <section className="py-24 bg-gradient-to-br from-primary via-primary-glow to-primary text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-black/10"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-pulse"></div>
+      <WaveAnimation />
       
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <CTAAnimation />
         <div className="space-y-8">
           <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
             آماده برای شروع یک تجربه جدید؟
           </h2>
           
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
-            به بیش از ۱۰۰,۰۰۰ تیم بپیوندید که با WorkFlow بهره‌وری خود را افزایش داده‌اند
+            به بیش از ۱۰۰,۰۰۰ تیم بپیوندید که با پلنو بهره‌وریشون رو افزایش دادن
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="glass" size="lg" className="text-lg px-8 py-6">
-              شروع رایگان
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
+            <RippleEffect>
+              <a 
+                href="https://dev.planooo.com"
+                className="btn-primary inline-flex items-center justify-center text-lg px-10 py-6 rounded-xl font-semibold bg-white text-primary hover:bg-white/90"
+              >
+                شروع رایگان
+              </a>
+            </RippleEffect>
             <Button 
               variant="outline" 
               size="lg" 

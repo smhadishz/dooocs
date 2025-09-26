@@ -1,0 +1,124 @@
+---
+title: داشبوردها
+hide_title: true
+description: با داشبوردهای سفارشی در planooo، وضعیت پروژه‌هات رو به صورت تصویری ببین.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<h1>پروژه‌هات رو با داشبوردهای سفارشی ببین!</h1>
+<Tags tags={[{ name: "Pro", link: "https://planooo.so/pricing", additionalClass: "pro" }]} />
+
+داشبوردهای planooo یه نمای کلی و تصویری از پروژه‌هات بهت می‌دن. با این ابزارها می‌تونی پیشرفت کارها رو زیر نظر بگیری، گره‌ها رو پیدا کنی و بدون اینکه بری سراغ تک‌تک پروژه‌ها، تصمیم‌های درست و سریع بگیری.
+
+<div style={{ position: "relative", paddingBottom: "calc(56.67989417989418% + 41px)", height: "0", width: "100%" }}>
+  <iframe
+    src="https://demo.arcade.software/nWdHtHinGVMWjMmaTMGj?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true"
+    frameborder="0"
+    loading="lazy"
+    webkitallowfullscreen
+    mozallowfullscreen
+    allowfullscreen
+    style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", colorScheme: "light" }}
+    title="Set up your workspace"
+  ></iframe>
+</div>
+
+## ساخت داشبورد جدید
+
+![ساخت داشبورد](https://media.docs.plane.so/dashboards/create-new-dashboard.webp#center)
+
+برای ساخت داشبورد جدید:
+
+۱. از منوی کناری برو به بخش **Dashboards**.
+۲. بالا سمت راست روی **Add dashboard** کلیک کن.
+۳. یه اسم باحال و توصیفی براش بذار (مثلاً: Project Analytics Dashboard یا Workload by Team)
+۴. پروژه‌هایی که می‌خوای توی داشبورد باشن رو انتخاب کن.
+۵. در نهایت روی **Create dashboard** بزن.
+
+## اضافه کردن ویجت
+
+وقتی داشبوردت رو ساختی، وقتشه ویجت‌ها رو اضافه کنی! ویجت‌ها همون بخش‌هایی هستن که اطلاعات پروژه رو به شکل‌های مختلف نشون می‌دن.
+
+![افزودن ویجت](https://media.docs.plane.so/dashboards/add-widget.webp#center)
+
+برای اضافه کردن ویجت:
+
+۱. روی دکمه **+ Add widget** کلیک کن.
+۲. نوع [ویجت](/dashboards#widget-types) رو انتخاب کن.
+۳. اطلاعاتی که می‌خوای نشون بده رو تنظیم کن.
+۴. یه اسم مناسب براش بذار تا معلوم باشه چی نشون می‌ده.
+۵. با کشیدن و رها کردن، جای ویجت رو توی داشبورد مشخص کن.
+
+### انواع ویجت
+
+![داشبوردها](https://media.docs.plane.so/dashboards/dashboards.webp#center)
+
+#### Bar chart
+
+برای مقایسه تعدادها توی دسته‌بندی‌های مختلف عالیه؛ مثلاً تعداد کارها بر اساس اولویت یا وضعیت. با این نمودار راحت می‌فهمی کجاها بالانس نیست.
+
+#### Line chart
+
+برای دنبال کردن روندها در طول زمان، مثل تعداد کارهای تکمیل‌شده در هر هفته. با این نمودارها می‌تونی الگوها رو پیدا کنی و آینده رو پیش‌بینی کنی.
+
+#### Area chart
+
+تقریباً مثل line chart هست، فقط فضای زیر خط پر می‌شه و حجم تغییرات رو بهتر نشون می‌ده.
+
+#### Donut chart
+
+برای نشون دادن نسبت‌ها و درصدها از کل، مثل نوع کارها یا تقسیم وظایف بین اعضا.
+
+#### Pie chart
+
+یه گزینه دیگه برای نمایش داده‌های نسبی؛ وقتی می‌خوای ببینی هر بخش چه سهمی از کل داره.
+
+#### Number
+
+شمارنده‌های ساده که متریک‌های مهم رو نشون می‌دن؛ مثل تعداد کل کارها، کارهای عقب‌افتاده یا کارهای انجام‌شده. برای KPIهای سریع عالیه.
+
+### شخصی‌سازی ویجت‌ها
+
+![شخصی‌سازی ویجت](https://media.docs.plane.so/dashboards/customize-widget.webp#center)
+
+هر نوع ویجت تنظیمات مخصوص خودش رو داره:
+
+#### انتخاب داده
+
+- **Property**  
+  انتخاب کن داده‌ها رو بر چه اساسی گروه‌بندی کنه (مثلاً Work item Types، Priority، Assignee)
+- **Metric**  
+  مشخص کن چی رو می‌خوای اندازه بگیری (مثلاً تعداد Work item، امتیاز Estimate)
+
+#### ظاهر
+
+- **Color scheme**  
+  از پالت‌های آماده مثل Modern، Horizon یا Earthen انتخاب کن.
+- **Center value**  
+  می‌تونی نشون بدی مجموع کل توی وسط نمودار دونات/پای باشه یا نه.
+- **Legends و Tooltips**  
+  می‌تونی اینا رو فعال یا غیرفعال کنی تا جزئیات بیشتری نشون بده یا نه.
+
+#### گزینه‌های استایل
+
+- **Fill color و Opacity**  
+  ظاهر نمودارهای area رو شخصی‌سازی کن.
+- **Borders و Smoothing**  
+  ظاهر نمودارها رو روتوش کن.
+- **Markers**  
+  روی نمودارهای خطی، نقاط داده رو نشون بده.
+
+## کار با داشبورد
+
+![Hover روی ویجت](https://media.docs.plane.so/dashboards/hover-on-widget.webp#center)
+
+وقتی ویجت‌هات رو چیدی، حالا می‌تونی از داشبوردت برای تحلیل و بینش گرفتن استفاده کنی:
+
+- روی بخش‌های مختلف نمودارها برو تا جزئیات رو به صورت Tooltip ببینی.
+- با Legendها دسته‌بندی‌ها رو راحت‌تر پیدا کن.
+- با دکمه **View** یا **Edit** بالا سمت راست، بین حالت ویرایش و نمایش جابجا شو.
+
+</div>

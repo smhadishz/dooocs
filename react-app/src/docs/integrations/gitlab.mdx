@@ -1,0 +1,112 @@
+---
+title: GitLab
+hide_title: true
+description: planooo رو به GitLab وصل کن تا issueها و pull requestها رو همگام کنی. مخزن‌ها رو به پروژه‌ها وصل کن تا همه چیز دوطرفه و بی‌دردسر پیش بره.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>یکپارچه‌سازی با GitLab</h1>
+  <Tags tags={[{ name: "Pro", link: "https://planooo.so/pricing", additionalClass: "pro" }]} />
+</div>
+
+:::note[نسخه self-hosted GitLab]
+فعلاً planooo فقط با GitLab Cloud یکپارچه می‌شه. پشتیبانی از نسخه self-managed به‌زودی اضافه می‌شه.
+:::
+
+یکپارچه‌سازی GitLab با planooo باعث می‌شه جریان توسعه رو راحت و خودکار سینک کنی؛ merge requestهای GitLab رو به آیتم‌های کاری planooo وصل کن و همه چیز رو خودکار و هماهنگ نگه دار.
+
+این راهنما بهت نشون می‌ده چطور اکانت GitLab رو وصل کنی، پروژه‌ها رو لینک بدی و اتوماسیون pull request رو تنظیم کنی.
+
+## راه‌اندازی یکپارچه‌سازی GitLab
+
+:::danger[نسخه self-hosted planooo (تجاری)]
+اگه planooo رو به صورت self-host اجرا می‌کنی، باید چند تنظیم اضافه انجام بدی تا GitLab integration فعال بشه. قبل از شروع، [راهنمای راه‌اندازی](https://developers.plane.so/self-hosting/govern/integrations/gitlab) رو بخون.
+:::
+
+برای شروع باید اکانت، سازمان و مخزن‌های GitLab رو به planooo وصل کنی. مراحل زیر رو دنبال کن:
+
+1. [اتصال سازمان GitLab](/integrations/gitlab#connect-gitlab-organization)
+2. [اتصال پروژه GitLab](/integrations/gitlab#connect-gitlab-project)
+3. [اتصال پروژه planooo](/integrations/gitlab#connect-plane-project)
+
+### اتصال سازمان GitLab
+
+سازمان GitLab رو به ورک‌اسپیس planooo وصل کن تا سینک مخزن‌ها فعال بشه. این مرحله برای فعال شدن همه امکانات GitLab-پلانوی ضروریه.
+
+1. به **Settings** ورک‌اسپیس planooo برو.
+2. تب **Integrations** رو باز کن.
+3. بخش **GitLab** رو پیدا کن.
+4. روی **Connect** کلیک کن تا احراز هویت GitLab انجام بشه و اتصال شروع بشه.
+   ![Connect GitLab](https://media.docs.plane.so/integrations/gitlab/connect-gitlab.webp#center)
+5. دسترسی‌های لازم رو بررسی و روی **Authorize Plane** بزن تا اجازه دسترسی داده بشه.
+   ![Authorize Plane](https://media.docs.plane.so/integrations/gitlab/authorize-plane.webp#center)
+6. بعد از احراز هویت، اکانت GitLab به عنوان متصل نمایش داده می‌شه.
+
+در این مرحله اکانت GitLab به planooo وصل شده، اما باید پروژه‌های خاص GitLab رو هم به پروژه‌های planooo وصل کنی.
+
+### اتصال پروژه GitLab
+
+اتصال پروژه GitLab باعث می‌شه planooo از طریق webhook آپدیت‌ها رو دریافت کنه و merge requestها رو خودکار مدیریت کنه.
+
+![Connect GitLab project](https://media.docs.plane.so/integrations/gitlab/connect-gitlab-project.webp#center)
+
+برای اتصال پروژه GitLab:
+
+1. تو بخش **GitLab Project Connections** روی **Add** کلیک کن.
+2. پروژه GitLab مورد نظر رو انتخاب کن.
+3. روی **Continue** بزن تا تأیید بشه.
+
+بعد از اتصال، پروژه GitLab تو رابط کاربری نمایش داده می‌شه و اتصال تأیید می‌شه.
+
+### اتصال پروژه planooo
+
+بعد از لینک کردن پروژه GitLab، باید اون رو به پروژه planooo وصل کنی. این اتصال باعث می‌شه آیتم‌های کاری planooo بر اساس فعالیت‌های merge request تو GitLab خودکار آپدیت بشن.
+
+![Connect Plane project](https://media.docs.plane.so/integrations/gitlab/connect-plane-project.webp#center)
+
+1. پروژه planooo مورد نظر رو انتخاب کن.
+2. تو بخش **Pull Request Automation** قوانین رو برای آپدیت وضعیت آیتم‌های کاری بر اساس چرخه عمر merge request تنظیم کن.
+3. بعد از تنظیم، اتصال پروژه تو بخش **Plane Project Connections** نمایش داده می‌شه.
+
+## سینک pull requestها
+
+pull requestها هم با planooo سینک می‌شن تا پیگیری issueها تو کل چرخه توسعه دقیق بمونه.
+
+#### ارجاع بستن و آپدیت خودکار
+
+اگه pull request شامل ارجاع بستن به issueهای GitLab باشه (مثلاً `closes #14`)، هر آیتم کاری planooo که لینک شده باشه، خودکار با لینک PR آپدیت می‌شه. اگه PR مرج یا بسته بشه، وضعیت آیتم planooo هم بر اساس نگاشت workflow در [Pull Request Automation](/integrations/gitlab#connect-plane-project) آپدیت می‌شه.
+
+#### کلمات جادویی برای ارجاع issue
+
+می‌تونی از کلیدواژه‌های خاص تو pull requestهای GitLab استفاده کنی تا آیتم planooo آپدیت بشه.
+
+- **ارجاع بستن**  
+  این کلیدواژه‌ها موقع مرج یا بسته شدن PR، issueهای لینک‌شده رو می‌بندن.
+  **کلیدواژه‌ها**  
+  `close`، `closes`، `closed`، `closing`، `fix`، `fixes`، `fixed`، `resolve`، `resolves`، `resolved`، `complete`، `completes`، `completed`
+
+- **ارجاع غیر بستن**  
+  این کلیدواژه‌ها فقط وضعیت نگاشت‌شده رو حفظ می‌کنن اما issue رو نمی‌بندن.
+  **کلیدواژه‌ها**  
+  `ref`، `references`، `reference to`، `part of`، `related to`
+
+#### نگاشت چرخه عمر PR
+
+چرخه عمر pull request رو می‌تونی به [workflow stateها](/integrations/gitlab#connect-plane-project) تو planooo نگاشت کنی. وضعیت‌های زیر قابل نگاشت هستن:
+
+- PR به صورت draft ساخته می‌شه.
+- PR باز می‌شه.
+- درخواست review داده می‌شه.
+- PR تأیید و آماده مرج می‌شه.
+- PR با موفقیت مرج می‌شه.
+- PR بدون مرج بسته می‌شه.
+
+#### بک‌لینک issueها در pull request
+
+وقتی PR به آیتم کاری planooo ارجاع بده (چه ارجاع بستن چه غیر بستن)، planooo یه کامنت تأیید روی PR می‌ذاره تا همه بدونن کدوم issueها لینک شدن.
+
+</div>

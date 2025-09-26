@@ -1,103 +1,51 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { Layers, Download, Star, Plus, ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { 
-  Target, 
-  TrendingUp, 
-  Code, 
-  Users, 
-  Building,
-  Calendar,
-  CheckSquare,
-  BarChart3,
-  FileText,
-  Zap
-} from "lucide-react";
 
 const Templates = () => {
-  const categories = [
-    { id: "all", name: "همه", icon: Target },
-    { id: "project-management", name: "مدیریت پروژه", icon: Target },
-    { id: "marketing", name: "بازاریابی", icon: TrendingUp },
-    { id: "engineering", name: "مهندسی", icon: Code },
-    { id: "hr", name: "منابع انسانی", icon: Users },
-    { id: "sales", name: "فروش", icon: Building }
-  ];
-
   const templates = [
     {
-      id: 1,
-      title: "مدیریت پروژه چابک",
-      description: "قالب کاملی برای مدیریت پروژه‌های چابک با اسپرینت‌ها و بک‌لاگ",
-      category: "project-management",
-      icon: Target,
-      features: ["مدیریت اسپرینت", "بک‌لاگ محصول", "ردیابی سرعت", "گزارش‌گیری"],
-      popular: true
+      title: "قالب توسعه نرم‌افزار",
+      description: "قالب کامل برای پروژه‌های توسعه نرم‌افزار",
+      category: "توسعه",
+      rating: 4.8,
+      downloads: 1250
     },
     {
-      id: 2,
-      title: "کمپین بازاریابی",
-      description: "برنامه‌ریزی و اجرای کمپین‌های بازاریابی",
-      category: "marketing",
-      icon: TrendingUp,
-      features: ["تقویم محتوا", "مدیریت تیم", "ردیابی بودجه", "آنالیز نتایج"],
-      popular: false
+      title: "قالب بازاریابی دیجیتال",
+      description: "قالب مخصوص کمپین‌های بازاریابی",
+      category: "بازاریابی",
+      rating: 4.9,
+      downloads: 890
     },
     {
-      id: 3,
-      title: "توسعه نرم‌افزار",
-      description: "مدیریت چرخه کامل توسعه نرم‌افزار",
-      category: "engineering",
-      icon: Code,
-      features: ["مدیریت کد", "CI/CD", "تست و کیفیت", "مستندسازی"],
-      popular: true
+      title: "قالب مدیریت محصول",
+      description: "قالب برای تیم‌های محصول",
+      category: "محصول",
+      rating: 4.7,
+      downloads: 1100
     },
     {
-      id: 4,
-      title: "استخدام و آموزش",
-      description: "فرآیند کامل استخدام و آموزش کارکنان جدید",
-      category: "hr",
-      icon: Users,
-      features: ["فرآیند مصاحبه", "آموزش کارکنان", "ارزیابی عملکرد", "مدیریت مدارک"],
-      popular: false
+      title: "قالب طراحی UX/UI",
+      description: "قالب برای پروژه‌های طراحی",
+      category: "طراحی",
+      rating: 4.6,
+      downloads: 750
     },
     {
-      id: 5,
-      title: "مدیریت فروش",
-      description: "ردیابی فرصت‌ها و مدیریت قیف فروش",
-      category: "sales",
-      icon: Building,
-      features: ["CRM", "پیش‌بینی فروش", "مدیریت مشتری", "گزارش فروش"],
-      popular: false
+      title: "قالب فروش و CRM",
+      description: "قالب برای تیم‌های فروش",
+      category: "فروش",
+      rating: 4.8,
+      downloads: 950
     },
     {
-      id: 6,
-      title: "برنامه‌ریزی رویداد",
-      description: "سازماندهی و مدیریت رویدادها و کنفرانس‌ها",
-      category: "project-management",
-      icon: Calendar,
-      features: ["مدیریت تیم", "برنامه زمانی", "مدیریت بودجه", "ثبت‌نام شرکت‌کنندگان"],
-      popular: true
-    },
-    {
-      id: 7,
-      title: "مدیریت محتوا",
-      description: "تولید، برنامه‌ریزی و انتشار محتوا",
-      category: "marketing",
-      icon: FileText,
-      features: ["تقویم محتوا", "فرآیند تولید", "تأیید محتوا", "توزیع چندکاناله"],
-      popular: false
-    },
-    {
-      id: 8,
-      title: "اتوماسیون فرآیندها",
-      description: "خودکارسازی فرآیندهای تکراری و روتین",
-      category: "project-management",
-      icon: Zap,
-      features: ["طراحی فرآیند", "اتوماسیون", "نظارت", "بهینه‌سازی"],
-      popular: false
+      title: "قالب منابع انسانی",
+      description: "قالب برای مدیریت منابع انسانی",
+      category: "HR",
+      rating: 4.5,
+      downloads: 650
     }
   ];
 
@@ -106,87 +54,159 @@ const Templates = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-b from-primary-soft/20 to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl lg:text-6xl font-bold mb-8">
-            شروع فوری
-          </h1>
-          <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto">
-            قالب‌هایی برای هر تیم تا فوراً شروع کنند
-          </p>
-        </div>
-      </section>
-
-      {/* Category Filter */}
-      <section className="py-8 border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-4 justify-center">
-            {categories.map((category) => (
-              <Button
-                key={category.id}
-                variant="outline"
-                className="flex items-center gap-2"
-              >
-                <category.icon className="w-4 h-4" />
-                {category.name}
+      <section className="section-padding bg-gradient-to-br from-purple-500/20 via-transparent to-pink-500/20">
+        <div className="max-w-7xl mx-auto container-padding text-center">
+          <div className="animate-fade-in">
+            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-glow">
+              <Layers className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="font-bold mb-6 text-balance">
+              قالب‌های پلنو
+            </h1>
+            <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed text-balance">
+              پروژه‌ها را با قالب‌های آماده شروع کنید. قالب‌های حرفه‌ای برای انواع مختلف پروژه‌ها
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center animate-slide-up">
+              <a href="https://dev.planooo.com" className="btn-primary inline-flex items-center justify-center text-lg px-10 py-4 rounded-xl font-semibold">
+                شروع رایگان
+                <Plus className="w-5 h-5 mr-2" />
+              </a>
+              <Button variant="outline" size="lg" className="btn-secondary text-lg px-10 py-4 rounded-xl font-semibold">
+                <ArrowRight className="w-5 h-5 mr-2" />
+                مشاهده همه قالب‌ها
               </Button>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Templates Grid */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-padding">
+        <div className="max-w-7xl mx-auto container-padding">
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="font-bold mb-6 text-balance">قالب‌های محبوب</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance">
+              قالب‌های آماده برای شروع سریع پروژه‌های شما
+            </p>
+          </div>
+          
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {templates.map((template) => (
-              <Card key={template.id} className="group hover:shadow-lg transition-all duration-300 hover:scale-105">
-                <CardContent className="p-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <template.icon className="w-6 h-6 text-primary" />
-                    </div>
-                    {template.popular && (
-                      <Badge variant="secondary" className="bg-primary text-white">
-                        محبوب
-                      </Badge>
-                    )}
+            {templates.map((template, index) => (
+              <div
+                key={index}
+                className="card-enhanced p-6 hover:scale-105 transition-all duration-300 animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">
+                    {template.category}
                   </div>
-                  
-                  <h3 className="text-xl font-semibold mb-3">{template.title}</h3>
-                  <p className="text-muted-foreground mb-4">{template.description}</p>
-                  
-                  <div className="space-y-2 mb-6">
-                    {template.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <CheckSquare className="w-4 h-4 text-primary" />
-                        {feature}
-                      </div>
-                    ))}
+                  <div className="flex items-center space-x-1">
+                    <Star className="w-4 h-4 fill-current text-yellow-500" />
+                    <span className="text-sm text-muted-foreground">{template.rating}</span>
                   </div>
-                  
-                  <Button className="w-full">
-                    استفاده از قالب
+                </div>
+                
+                <h3 className="text-xl font-bold mb-3 text-balance">{template.title}</h3>
+                <p className="text-muted-foreground mb-4 leading-relaxed text-balance">{template.description}</p>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                    <Download className="w-4 h-4" />
+                    <span>{template.downloads} دانلود</span>
+                  </div>
+                  <Button size="sm" className="btn-primary">
+                    استفاده
                   </Button>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Benefits Section */}
+      <section className="section-padding bg-muted/30">
+        <div className="max-w-6xl mx-auto container-padding">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="animate-fade-in">
+              <h2 className="font-bold mb-6 text-balance">چرا از قالب‌ها استفاده کنیم؟</h2>
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed text-balance">
+                قالب‌های پلنو به شما کمک می‌کنند تا سریع‌تر شروع کنید و زمان بیشتری برای کارهای مهم صرف کنید
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span className="text-muted-foreground">شروع سریع پروژه‌ها</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span className="text-muted-foreground">ساختار حرفه‌ای از پیش تعریف شده</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span className="text-muted-foreground">قابلیت تنظیم و شخصی‌سازی</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span className="text-muted-foreground">صرفه‌جویی در زمان</span>
+                </div>
+              </div>
+            </div>
+            <div className="animate-scale-in">
+              <div className="card-enhanced p-8 rounded-2xl">
+                <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-6 rounded-xl">
+                  <div className="flex items-center space-x-3 mb-4">
+                    <Layers className="w-6 h-6" />
+                    <span className="font-semibold">قالب آماده</span>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="bg-white/20 p-3 rounded-lg">
+                      <div className="text-sm font-medium mb-2">مراحل پروژه</div>
+                      <div className="space-y-1">
+                        <div className="w-full bg-white/30 rounded h-2"></div>
+                        <div className="w-3/4 bg-white/30 rounded h-2"></div>
+                        <div className="w-1/2 bg-white/30 rounded h-2"></div>
+                      </div>
+                    </div>
+                    <div className="bg-white/20 p-3 rounded-lg">
+                      <div className="text-sm font-medium mb-2">وظایف پیش‌فرض</div>
+                      <div className="space-y-1">
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-xs">برنامه‌ریزی اولیه</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-xs">اجرای پروژه</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-xs">بررسی و تست</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
-      <section className="py-20 bg-primary-soft/20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
-            قالب مناسبی پیدا نکردید؟
-          </h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            با ابزارهای انعطاف‌پذیر پلنو، قالب سفارشی خود را بسازید
-          </p>
-          <Button size="lg">
-            ساخت قالب سفارشی
-          </Button>
+      <section className="section-padding">
+        <div className="max-w-4xl mx-auto container-padding text-center">
+          <div className="animate-fade-in">
+            <h2 className="font-bold mb-6 text-balance">آماده شروع هستید؟</h2>
+            <p className="text-xl text-muted-foreground mb-12 leading-relaxed text-balance">
+              از قالب‌های پلنو استفاده کنید و پروژه‌های خود را سریع‌تر شروع کنید
+            </p>
+            <a href="https://dev.planooo.com" className="btn-primary inline-flex items-center justify-center text-lg px-12 py-4 rounded-xl font-semibold">
+              شروع رایگان
+              <Plus className="w-5 h-5 mr-2" />
+            </a>
+          </div>
         </div>
       </section>
 

@@ -1,9 +1,158 @@
-.dockerignore
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Environment variables
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-.env.development
-.env.test
-.env.production
+.env.*.local
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# WordPress specific
+blog/wp-content/uploads/
+blog/wp-content/cache/
+blog/wp-content/backup-db/
+blog/wp-content/advanced-cache.php
+blog/wp-content/wp-cache-config.php
+blog/wp-content/upgrade/
+blog/wp-content/backups/
+blog/wp-content/blogs.dir/
+blog/wp-content/upgrade/
+blog/wp-content/uploads/
+blog/wp-content/wp-cache-config.php
+blog/wp-content/cache/
+blog/wp-content/backup-db/
+blog/wp-content/advanced-cache.php
+
+# WordPress config
+blog/wp-config-local.php
+blog/wp-config-production.php
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+ssl/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Lock files (keep package-lock.json for consistency)
+yarn.lock
+pnpm-lock.yaml
+
+# Local development
+.local/
+local/
+
+# Testing
+.nyc_output/
+coverage/
+
+# Misc
+*.tgz
+*.tar.gz

@@ -1,4 +1,5 @@
 services:
+  # React Application
   react-app:
     build:
       context: .
@@ -7,41 +8,101 @@ services:
       - "3000:80"
     container_name: planooo-react-app
     restart: unless-stopped
-    depends_on:
-      - wordpress
+    networks:
+      - planooo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
+  # WordPress Blog
   wordpress:
-    image: wordpress:latest
+    build:
+      context: ./blog
+      dockerfile: Dockerfile
     ports:
       - "8080:80"
     container_name: planooo-wordpress
     restart: unless-stopped
     environment:
-      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_HOST: mysql:3306
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress_password
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_MEMORY_LIMIT', '256M');
+        define('WP_MAX_MEMORY_LIMIT', '512M');
     volumes:
       - wordpress_data:/var/www/html
-      - ./blog:/var/www/html/wp-content/themes/custom-theme
+      - ./blog/wp-content/themes:/var/www/html/wp-content/themes
+      - ./blog/wp-content/plugins:/var/www/html/wp-content/plugins
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
+    networks:
+      - planooo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
+  # MySQL Database
   mysql:
     image: mysql:8.0
     container_name: planooo-mysql
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: wordpress
+      MYSQL_ROOT_PASSWORD: root_password_123
       MYSQL_USER: wordpress
       MYSQL_PASSWORD: wordpress_password
-      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
     volumes:
       - mysql_data:/var/lib/mysql
     ports:
       - "3306:3306"
+    networks:
+      - planooo-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    command: --default-authentication-plugin=mysql_native_password
+
+  # phpMyAdmin for database management
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: planooo-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: wordpress
+      PMA_PASSWORD: wordpress_password
+      MYSQL_ROOT_PASSWORD: root_password_123
+    ports:
+      - "8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - planooo-network
+
+networks:
+  planooo-network:
+    driver: bridge
 
 volumes:
   wordpress_data:
+    driver: local
   mysql_data:
+    driver: local

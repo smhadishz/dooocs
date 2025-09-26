@@ -169,12 +169,14 @@ const Pricing = () => {
                     ))}
                   </ul>
                   
-                  <Button 
-                    className="w-full" 
-                    variant={plan.popular ? "default" : "outline"}
-                  >
-                    {plan.cta}
-                  </Button>
+                  <a href="https://dev.planooo.com">
+                    <Button 
+                      className="w-full" 
+                      variant={plan.popular ? "default" : "outline"}
+                    >
+                      {plan.cta}
+                    </Button>
+                  </a>
                 </CardContent>
               </Card>
             ))}

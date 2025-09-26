@@ -1,0 +1,86 @@
+---
+title: Linear
+description: داده‌های Linear رو به planooo منتقل کن.
+---
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+# انتقال داده‌های Linear به planooo
+
+با ایمپورتر Linear خیلی راحت می‌تونی issueها، وضعیت‌ها، لیبل‌ها، اولویت‌ها و اطلاعات کاربر رو از Linear به planooo بیاری و مدیریت پروژه‌هات رو بدون وقفه ادامه بدی.
+
+:::info
+ایمپورتر Linear هم تو planooo Cloud و هم همه پلن‌های نسخه تجاری self-host در دسترسه.
+:::
+
+## ایمپورت از Linear
+
+> **نقش:** فقط ادمین‌های ورک‌اسپیس
+
+:::tip
+برای ایمپورت issue typeها از Linear، مطمئن شو قابلیت [Work item types](/core-concepts/issues/issue-types) تو پروژه planooo فعاله.
+:::
+
+برای ایمپورت issueهای Linear به پروژه planooo این مراحل رو برو:
+
+1. روی آیکون **∨** کنار اسم ورک‌اسپیس در سایدبار کلیک کن و **Workspace settings** رو انتخاب کن.
+2. از پنل سمت راست **Imports** رو بزن و تو بخش Linear روی **Import** کلیک کن.
+   ![Import Linear](https://media.docs.plane.so/importers/linear/import-linear.webp#center)
+3. تو صفحه **Linear to planooo Migration Assistant**، **Personal Access Token** خودت رو وارد کن تا planooo به اکانت Linear دسترسی داشته باشه.
+   ![Connect Linear](https://media.docs.plane.so/importers/linear/linear-plane-migration-assistant.webp#center)
+4. روی **Connect Linear** بزن تا حساب‌ها وصل بشن.
+5. تو بخش **Imports** روی **Import** کلیک کن.
+   ![Import Linear data](https://media.docs.plane.so/importers/linear/import-linear-data.webp#center)
+6. **پیکربندی planooo**  
+   پروژه planooo که می‌خوای داده‌ها رو توش بیاری انتخاب کن و **Next** رو بزن.
+   ![Configure Plane](https://media.docs.plane.so/importers/linear/configure-plane.webp#center)
+7. **پیکربندی Linear**  
+   تیم Linear که می‌خوای داده‌ها رو ازش بیاری انتخاب کن.
+   ![Configure Linear](https://media.docs.plane.so/importers/linear/configure-linear.webp#center)
+8. **نگاشت وضعیت‌ها**  
+   **Linear states** رو به **planooo states** معادل وصل کن.
+   ![Map states](https://media.docs.plane.so/importers/linear/map-states.webp#center)
+9. **خلاصه**  
+   نگاشت‌ها رو مرور کن و اگه لازم بود تغییر بده. با **Back** برگرد یا با **Confirm** مهاجرت رو شروع کن.
+   ![Review mappings](https://media.docs.plane.so/importers/linear/import-summary.webp#center)
+10. مهاجرت داده شروع می‌شه و بسته به تعداد issueها چند دقیقه طول می‌کشه.
+    ![Migration complete](https://media.docs.plane.so/importers/linear/import-complete.webp#center)
+11. بعد از اتمام، به **Work items** پروژه planooo برو و مطمئن شو داده‌ها درست وارد شدن.
+    ![Verify import](https://media.docs.plane.so/importers/linear/verify-import.webp#center)
+
+### موجودیت‌های ایمپورت‌شده
+
+خلاصه چیزهایی که از Linear به planooo منتقل می‌شن:
+
+| Linear                          | planooo                             | توضیحات                                                                                                                                         |
+| ------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Labels                          | Labels                              |                                                                                                                                                 |
+| Status                          | States                              |                                                                                                                                                 |
+| Issue priorities                | Priorities                          |                                                                                                                                                 |
+| Users                           | Users                               |                                                                                                                                                 |
+| Issues                          | Work items                          |                                                                                                                                                 |
+| Relations                       | Parent                              | فقط روابط والد-فرزند رو شامل می‌شه                                                                                                            |
+| Issue&nbsp;comments             | Work item&nbsp;comments             | شامل نام کاربری و زمان. اگه موقع مهاجرت userها رو ایمپورت نکنی، کامنت‌ها با اسم کسی که مهاجرت رو انجام داده ثبت می‌شن.                      |
+| Issue attachments               | Work item attachments               |                                                                                                                                                 |
+| Reporter                        | Created by                          |                                                                                                                                                 |
+| Created                         | Created at                          |                                                                                                                                                 |
+| Assignee                        | Assignees                           | اگه userها رو ایمپورت نکنی، این فیلد خالی می‌مونه.                                                                                              |
+| Issue types                     | Labels \| Prefix in Issue title     |                                                                                                                                                 |
+| Images in the Issue description | Images in the Work item description |                                                                                                                                                 |
+| Summary                         | Work item title                     |                                                                                                                                                 |
+| Start date                      | Start date                          |                                                                                                                                                 |
+| Due date                        | Due date                            |                                                                                                                                                 |
+| Linked Issues                   | Links                               | شامل بک‌لینک به issue اصلی Linear                                                                                                              |
+| Cycles                          | Cycles                              | آیتم‌ها، تاریخ شروع و پایان رو هم منتقل می‌کنه                                                                                                 |
+| Projects                        | Modules                             | آیتم‌ها رو هم منتقل می‌کنه                                                                                                                      |
+
+## همگام‌سازی Linear با planooo
+
+بعد از ایمپورت، اگه issue جدید یا آپدیت‌شده‌ای تو Linear باشه، می‌تونی راحت این تغییرات رو با planooo سینک کنی:
+
+1. به **Workspace settings** برو.
+2. از پنل سمت راست **Imports** رو انتخاب کن.
+3. کنار پروژه مورد نظر روی **Re run** کلیک کن.
+   ![Sync Linear](https://media.docs.plane.so/importers/linear/rerun-import.webp#center)
+
+</div>

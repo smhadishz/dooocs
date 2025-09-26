@@ -7,12 +7,18 @@ import { componentTagger } from "lovable-tagger";
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
-    port: 8080,
+    port: 3000,
+    proxy: {
+      // Forward all /docs requests to Docusaurus dev server
+      "/docs": {
+        target: "http://localhost:3200",
+        changeOrigin: true,
+      },
+    },
   },
   plugins: [
-    react(),
-    mode === 'development' &&
-    componentTagger(),
+  react(),
+  mode === 'development' && componentTagger(),
   ].filter(Boolean),
   resolve: {
     alias: {

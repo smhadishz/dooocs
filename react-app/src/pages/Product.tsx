@@ -85,33 +85,41 @@ const Product = () => {
     <div className="min-h-screen">
       <Navigation />
       
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-b from-primary-soft/20 to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl lg:text-6xl font-bold mb-8">
-            هر ویژگی که تیم شما نیاز دارد
-          </h1>
-          <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto">
-            بیش از ۱۰۰ ویژگی برای ارتقای بهره‌وری به سطح بعدی
-          </p>
-          <Button size="lg" className="mb-16">
-            شروع رایگان
-          </Button>
+      {/* Enhanced Hero Section */}
+      <section className="section-padding bg-gradient-to-br from-primary-soft/30 via-transparent to-primary-soft/10">
+        <div className="max-w-7xl mx-auto container-padding text-center">
+          <div className="animate-fade-in">
+            <h1 className="font-bold mb-8 text-balance">
+              هر ویژگی که تیم شما نیاز دارد
+            </h1>
+            <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed text-balance">
+              بیش از ۱۰۰ ویژگی برای ارتقای بهره‌وری به سطح بعدی
+            </p>
+            <a href="https://dev.planooo.com" className="inline-block">
+              <Button size="lg" className="btn-primary px-12 py-4 text-lg font-semibold mb-16">
+                شروع رایگان
+              </Button>
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Enhanced Features Grid */}
+      <section className="section-padding">
+        <div className="max-w-7xl mx-auto container-padding">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
+              <Card 
+                key={index} 
+                className="card-enhanced p-8 hover:scale-105 transition-all duration-300 animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
                 <CardContent className="p-0">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-primary" />
+                  <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6 shadow-glow">
+                    <feature.icon className="w-8 h-8 text-primary-foreground" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-muted-foreground text-sm">{feature.description}</p>
+                  <h3 className="text-xl font-bold mb-3 text-balance">{feature.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-balance">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}

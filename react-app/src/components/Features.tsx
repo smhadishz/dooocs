@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import collaborationImage from "@/assets/collaboration-feature.jpg";
 import mobileApp from "@/assets/mobile-app.jpg";
+import { CollaborationAnimation } from "@/components/animations/AnimatedSVG";
 
 const Features = () => {
   const features = [
@@ -56,13 +57,13 @@ const Features = () => {
             <span className="bg-gradient-to-l from-primary to-primary-glow bg-clip-text text-transparent"> قدرتمند</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            همه چیزی که برای بهبود بهره‌وری تیم خود نیاز دارید، در یک اپلیکیشن زیبا و کاربردی
+            همه چیزی که برای بهتر کردن کار تیمتون نیاز دارید، توی یک اپلیکیشن زیبا و کاربردی
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {features.map((feature, index) => (
-            <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 bg-card/50 backdrop-blur-sm">
+            <Card key={index} className="border-0 shadow-card hover:shadow-card-hover transition-all duration-300 hover:scale-105 bg-card/80 backdrop-blur-sm">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-primary to-primary-glow rounded-2xl flex items-center justify-center shadow-lg">
                   <feature.icon className="w-8 h-8 text-white" />
@@ -74,12 +75,13 @@ const Features = () => {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20 relative">
+          <CollaborationAnimation />
           <div className="space-y-6">
             <h3 className="text-3xl font-bold">همکاری بدون مرز</h3>
             <p className="text-lg text-muted-foreground">
-              با ابزارهای همکاری پیشرفته، تیم شما می‌تواند از هر نقطه‌ای از جهان با هم کار کند.
-              چت لحظه‌ای، اشتراک‌گذاری فایل و مدیریت پروژه همه در یک پلتفرم.
+              با ابزارهای همکاری پیشرفته، تیمتون می‌تونه از هر جای دنیا با هم کار کنه.
+              چت لحظه‌ای، اشتراک‌گذاری فایل و مدیریت پروژه همه توی یک پلتفرم.
             </p>
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-sm">
@@ -109,7 +111,7 @@ const Features = () => {
           <div className="lg:order-2 space-y-6">
             <h3 className="text-3xl font-bold">همیشه در دسترس</h3>
             <p className="text-lg text-muted-foreground">
-              اپلیکیشن موبایل ما به شما امکان مدیریت کار و همکاری با تیم را حتی در حین حرکت می‌دهد.
+              اپلیکیشن موبایل ما بهتون امکان مدیریت کار و همکاری با تیم رو حتی توی راه می‌ده.
               رابط کاربری بهینه شده برای موبایل و تمام امکانات دسکتاپ.
             </p>
             <div className="grid grid-cols-2 gap-4 text-center">

@@ -1,281 +1,105 @@
+import React, { useEffect, useState } from "react";
+import { Link, Routes, Route, useParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { 
-  BookOpen,
-  PlayCircle,
-  FileText,
-  Users,
-  Settings,
-  Zap,
-  BarChart3,
-  MessageSquare,
-  Search,
-  ArrowRight
-} from "lucide-react";
+
+// Glob all MDX files under src/docs as raw text so we can expose routes for them.
+// Vite will replace import.meta.glob at build time with the matching modules.
+const mdxModules = import.meta.glob("/src/docs/**/*.mdx", { as: "raw" });
+
+const buildDocsList = async () => {
+  const entries = Object.keys(mdxModules);
+  // Map file paths to a route-friendly slug and a display title (filename without extension)
+  return entries.map((fullPath) => {
+    const parts = fullPath.split("/");
+    const filename = parts[parts.length - 1];
+    const slug = filename.replace(/\.mdx?$/, "");
+    const path = parts.slice(3, -1).join("/"); // Remove /src/docs/ and filename
+    return { fullPath, slug, title: slug.replace(/[-_]/g, " "), path };
+  });
+};
+
+const DocsList = ({ docs }: { docs: { slug: string; title: string; path: string }[] }) => (
+  <div className="max-w-6xl mx-auto section-padding">
+    <div className="text-center mb-16 animate-fade-in">
+      <h1 className="font-bold mb-6 text-balance">مرکز مستندات</h1>
+      <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance">
+        راهنمای کامل برای استفاده از تمام ویژگی‌های پلنو
+      </p>
+    </div>
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {docs.map((d, index) => (
+        <Link 
+          key={d.slug} 
+          to={`/docs/${d.path ? d.path + '/' : ''}${d.slug}`}
+          className="card-enhanced p-6 hover:scale-105 transition-all duration-300 animate-slide-up group"
+          style={{ animationDelay: `${index * 0.1}s` }}
+        >
+          <h3 className="font-bold mb-3 text-balance group-hover:text-primary transition-colors">{d.title}</h3>
+          <p className="text-sm text-muted-foreground bg-muted/50 px-3 py-1 rounded-full inline-block">
+            {d.path || 'مستندات اصلی'}
+          </p>
+        </Link>
+      ))}
+    </div>
+  </div>
+);
+
+const DocPage = ({ modules }: { modules: Record<string, () => Promise<string>> }) => {
+  const { "*": splat } = useParams();
+  const slug = splat || "";
+  const [content, setContent] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!slug) return;
+    // find matching module by filename ending with slug.mdx
+    const key = Object.keys(modules).find((k) => k.endsWith(`${slug}.mdx`));
+    if (!key) {
+      setContent("مطلب یافت نشد.");
+      return;
+    }
+    modules[key]().then((txt: string) => setContent(txt)).catch(() => setContent("خطا در بارگذاری مطلب."));
+  }, [slug, modules]);
+
+  return (
+    <div className="max-w-4xl mx-auto section-padding">
+      {content ? (
+        // Enhanced content display
+        <div className="animate-fade-in">
+          <div className="card-enhanced p-8 rounded-2xl">
+            <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed">
+              <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed bg-muted/30 p-6 rounded-xl border">{content}</pre>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="flex items-center justify-center py-16">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <span className="text-muted-foreground">در حال بارگذاری...</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Docs = () => {
-  const sections = [
-    {
-      id: "getting-started",
-      title: "شروع کار",
-      description: "راهنمای کامل برای شروع کار با پلنو",
-      icon: PlayCircle,
-      articles: [
-        "نصب و راه‌اندازی اولیه",
-        "ایجاد اولین پروژه",
-        "دعوت اعضای تیم",
-        "تنظیمات پایه"
-      ]
-    },
-    {
-      id: "features",
-      title: "ویژگی‌ها",
-      description: "راهنمای تفصیلی ویژگی‌های پلنو",
-      icon: Settings,
-      articles: [
-        "مدیریت وظایف",
-        "تقویم و برنامه‌ریزی",
-        "داشبورد و گزارش‌ها",
-        "فایل‌ها و اسناد"
-      ]
-    },
-    {
-      id: "automation",
-      title: "اتوماسیون",
-      description: "خودکارسازی فرآیندها و بهینه‌سازی",
-      icon: Zap,
-      articles: [
-        "ایجاد اتوماسیون ساده",
-        "قوانین پیشرفته",
-        "یکپارچگی با ابزارها",
-        "نمونه‌های کاربردی"
-      ]
-    },
-    {
-      id: "collaboration",
-      title: "همکاری",
-      description: "ابزارها و روش‌های همکاری تیمی",
-      icon: Users,
-      articles: [
-        "چت و ارتباطات",
-        "اشتراک‌گذاری فایل",
-        "نظرات و بازخورد",
-        "مدیریت مجوزها"
-      ]
-    },
-    {
-      id: "reporting",
-      title: "گزارش‌گیری",
-      description: "آنالیز و گزارش‌گیری از عملکرد",
-      icon: BarChart3,
-      articles: [
-        "ایجاد داشبورد",
-        "گزارش‌های آماده",
-        "نمودارها و چارت‌ها",
-        "صادرات داده‌ها"
-      ]
-    },
-    {
-      id: "api",
-      title: "API و توسعه",
-      description: "راهنمای توسعه‌دهندگان",
-      icon: FileText,
-      articles: [
-        "مقدمه API",
-        "احراز هویت",
-        "نمونه کدها",
-        "Webhook ها"
-      ]
-    }
-  ];
+  const [docs, setDocs] = useState<{ fullPath: string; slug: string; title: string; path: string }[]>([]);
 
-  const popularArticles = [
-    {
-      title: "نحوه ایجاد اولین پروژه",
-      category: "شروع کار",
-      readTime: "5 دقیقه"
-    },
-    {
-      title: "راه‌اندازی اتوماسیون ساده",
-      category: "اتوماسیون",
-      readTime: "8 دقیقه"
-    },
-    {
-      title: "طراحی داشبورد مؤثر",
-      category: "گزارش‌گیری",
-      readTime: "12 دقیقه"
-    },
-    {
-      title: "مدیریت تیم در پلنو",
-      category: "همکاری",
-      readTime: "7 دقیقه"
-    }
-  ];
+  useEffect(() => {
+    buildDocsList().then(setDocs);
+  }, []);
 
   return (
     <div className="min-h-screen">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-b from-primary-soft/20 to-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl lg:text-6xl font-bold mb-8">
-            مرکز راهنما
-          </h1>
-          <p className="text-xl text-muted-foreground mb-8">
-            همه چیزی که برای استفاده بهینه از پلنو نیاز دارید
-          </p>
-          <div className="max-w-lg mx-auto relative">
-            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-            <Input 
-              type="search" 
-              placeholder="جستجو در راهنماها..." 
-              className="w-full pr-10"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Links */}
-      <section className="py-8 border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button variant="outline" className="flex items-center gap-2">
-              <PlayCircle className="w-4 h-4" />
-              شروع سریع
-            </Button>
-            <Button variant="outline" className="flex items-center gap-2">
-              <FileText className="w-4 h-4" />
-              API مستندات
-            </Button>
-            <Button variant="outline" className="flex items-center gap-2">
-              <MessageSquare className="w-4 h-4" />
-              پشتیبانی
-            </Button>
-            <Button variant="outline" className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4" />
-              آموزش ویدیویی
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Documentation Sections */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-center mb-12">راهنماهای کامل</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {sections.map((section) => (
-              <Card key={section.id} className="group hover:shadow-lg transition-all duration-300 hover:scale-105">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                    <section.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{section.title}</h3>
-                  <p className="text-muted-foreground mb-6">{section.description}</p>
-                  
-                  <ul className="space-y-2 mb-6">
-                    {section.articles.map((article, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground cursor-pointer">
-                        <ArrowRight className="w-4 h-4" />
-                        {article}
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Button variant="outline" className="w-full">
-                    مشاهده همه
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Articles */}
-      <section className="py-20 bg-primary-soft/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-center mb-12">مقالات محبوب</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {popularArticles.map((article, index) => (
-              <Card key={index} className="group hover:shadow-md transition-shadow cursor-pointer">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
-                        {article.title}
-                      </h3>
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <span>{article.category}</span>
-                        <span>•</span>
-                        <span>{article.readTime}</span>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Video Tutorials */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">آموزش‌های ویدیویی</h2>
-          <p className="text-xl text-muted-foreground mb-12">
-            یادگیری بصری با ویدیوهای آموزشی گام به گام
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((video) => (
-              <Card key={video} className="group hover:shadow-lg transition-shadow cursor-pointer">
-                <div className="aspect-video bg-gradient-to-br from-primary-soft/20 to-primary-soft/5 flex items-center justify-center relative">
-                  <PlayCircle className="w-16 h-16 text-primary group-hover:scale-110 transition-transform" />
-                </div>
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-semibold mb-2">
-                    آموزش کامل ویژگی {video}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    راهنمای کامل استفاده از ویژگی‌های کلیدی پلنو
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          
-          <Button size="lg" className="mt-8">
-            مشاهده همه ویدیوها
-          </Button>
-        </div>
-      </section>
-
-      {/* Support CTA */}
-      <section className="py-20 bg-primary-soft/20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
-            سوالی دارید؟
-          </h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            تیم پشتیبانی ما آماده کمک به شماست
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg">
-              تماس با پشتیبانی
-            </Button>
-            <Button variant="outline" size="lg">
-              انجمن کاربران
-            </Button>
-          </div>
-        </div>
-      </section>
-
+      <div className="pt-20">
+        <Routes>
+          <Route index element={<DocsList docs={docs} />} />
+          <Route path="*" element={<DocPage modules={mdxModules as any} />} />
+        </Routes>
+      </div>
       <Footer />
     </div>
   );
