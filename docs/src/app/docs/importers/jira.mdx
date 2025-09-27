@@ -1,0 +1,109 @@
+---
+title: Jira
+description: داده‌های Jira Cloud یا Server رو به planooo منتقل کن.
+---
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+# انتقال داده‌های Jira Server یا Cloud به planooo
+
+با ایمپورتر Jira خیلی راحت می‌تونی issueها، وضعیت‌ها، لیبل‌ها، اولویت‌ها و اطلاعات کاربر رو از Jira به planooo بیاری و مدیریت پروژه‌هات رو بدون وقفه ادامه بدی.
+
+:::info
+ایمپورتر Jira هم تو planooo Cloud و هم همه پلن‌های نسخه تجاری self-host در دسترسه.
+:::
+
+## ایمپورت از Jira
+
+> **نقش:** فقط ادمین‌های ورک‌اسپیس
+
+:::tip
+برای ایمپورت issue typeها از Jira، مطمئن شو قابلیت [Issue types](/core-concepts/issues/issue-types) تو پروژه planooo فعاله.
+:::
+
+برای ایمپورت issueهای Jira به پروژه planooo این مراحل رو برو:
+
+1.  روی آیکون **∨** کنار اسم ورک‌اسپیس در سایدبار کلیک کن و **Workspace Settings** رو انتخاب کن.
+2.  از پنل سمت راست **Imports** رو بزن و تو بخش Jira روی **Import** کلیک کن.
+    ![Import from Jira](https://media.docs.plane.so/importers/jira/import-jira-cloud-server.webp#center)
+3.  تو صفحه **Jira to planooo Migration Assistant**، **Personal Access Token**، **User email** و **Jira domain** رو وارد کن تا planooo به اکانت Atlassian دسترسی داشته باشه.
+    ![Connect Jira](https://media.docs.plane.so/importers/jira/jira-plane-migration-assitant.webp#center)
+4.  روی **Connect Jira** بزن تا حساب‌ها وصل بشن.
+5.  روی **Import** کلیک کن.
+    ![Import Jira](https://media.docs.plane.so/importers/jira/import-jira-data.webp#center)
+6.  **پیکربندی planooo**  
+    پروژه planooo که می‌خوای داده‌ها رو توش بیاری انتخاب کن و **Next** رو بزن.
+    ![Configure Plane](https://media.docs.plane.so/importers/jira/configure-plane.webp#center)
+7.  **پیکربندی Jira**  
+    ورک‌اسپیس و پروژه Jira که می‌خوای داده‌ها رو ازش بیاری انتخاب کن.
+    ![Configure Jira](https://media.docs.plane.so/importers/jira/configure-jira.webp#center)
+    :::info[Work item types]
+    اگه پلن پولی داری (Pro یا بالاتر)، issue typeهای Jira به عنوان work item type تو planooo ایمپورت می‌شن. تو پلن رایگان، issue typeها ایمپورت نمی‌شن.
+    :::
+8.  **ایمپورت کاربران**
+
+    یکی از این دو راه رو انتخاب کن:
+    - **Upload CSV**  
+      روی **Upload CSV** کلیک کن تا کاربران رو به پروژه planooo ایمپورت کنی. برای دانلود CSV از Jira به [Export users from a site](https://support.atlassian.com/organization-administration/docs/export-users-from-a-site/) مراجعه کن. _(توصیه می‌شود)_
+
+          کاربرانی که نقش Admin یا Member دارن بلافاصله جزو ظرفیت پولی حساب می‌شن، اما تا دعوت رو قبول نکنن، فقط به عنوان عضو فعال حساب نمی‌شن. پس دو راه داری:
+
+          - کاربران رو دستی دعوت نکن و بذار ایمپورتر خودش بسازه.
+          - اول دعوت کن و صبر کن همه قبول کنن بعد ایمپورت رو اجرا کن.
+
+    - **Skip user import**  
+      می‌تونی گزینه **Skip Importing User data** رو بزنی و بعداً دستی کاربرها رو اضافه کنی.
+      :::warning
+      اگه ایمپورت کاربر رو رد کنی، آیتم‌ها و کامنت‌ها با اسم کسی که مهاجرت رو انجام داده ثبت می‌شن و فیلد Assignees خالی می‌مونه.
+      :::
+      ![Import users](https://media.docs.plane.so/importers/jira/import-users.webp#center)
+9.  **نگاشت وضعیت‌ها**
+    1. **Jira status** رو به **planooo states** معادل وصل کن.
+    2. گزینه **Auto create and map the remaining Jira states** رو بزن تا وضعیت‌های جدید خودکار ساخته و نگاشت بشن.
+       ![Map states](https://media.docs.plane.so/importers/jira/map-states.webp#center)
+10. **نگاشت اولویت‌ها**  
+    **Jira priorities** رو به **planooo priorities** معادل وصل کن. اگه معادلی نبود، تو لیست planooo گزینه **None** رو انتخاب کن.
+    ![Map priorities](https://media.docs.plane.so/importers/jira/map-priorities.webp#center)
+11. **خلاصه**  
+    نگاشت‌ها رو مرور کن و اگه لازم بود تغییر بده. با **Back** برگرد یا با **Confirm** مهاجرت رو شروع کن.
+    ![Review mappings](https://media.docs.plane.so/importers/jira/import-summary.webp#center)
+12. مهاجرت داده شروع می‌شه و بسته به تعداد issueها چند دقیقه طول می‌کشه.
+    ![Migration complete](https://media.docs.plane.so/importers/jira/jira-import-complete.webp#center)
+13. بعد از اتمام، به **Work items** پروژه planooo برو و مطمئن شو داده‌ها درست وارد شدن.
+
+## موجودیت‌های ایمپورت‌شده
+
+خلاصه چیزهایی که از Jira به planooo منتقل می‌شن:
+
+| Jira                            | planooo                             | توضیحات                                                                                                                                         |
+| ------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Labels                          | Labels                              |                                                                                                                                                 |
+| Status                          | States                              |                                                                                                                                                 |
+| Issue priorities                | Priorities                          |                                                                                                                                                 |
+| Users                           | Users                               |                                                                                                                                                 |
+| Issues                          | Work items                          |                                                                                                                                                 |
+| Relations                       | Parent                              | فقط روابط والد-فرزند رو شامل می‌شه                                                                                                            |
+| Issue&nbsp;comments             | Work item&nbsp;comments             | شامل نام کاربری و زمان. اگه موقع مهاجرت userها رو ایمپورت نکنی، کامنت‌ها با اسم کسی که مهاجرت رو انجام داده ثبت می‌شن.                      |
+| Issue attachments               | Work item attachments               |                                                                                                                                                 |
+| Reporter                        | Created by                          |                                                                                                                                                 |
+| Created                         | Created at                          |                                                                                                                                                 |
+| Assignee                        | Assignees                           | اگه userها رو ایمپورت نکنی، این فیلد خالی می‌مونه.                                                                                              |
+| Issue types                     | Labels \| Prefix in Issue title     |                                                                                                                                                 |
+| Images in the Issue description | Images in the Work item description |                                                                                                                                                 |
+| Summary                         | Work item title                     |                                                                                                                                                 |
+| Start date                      | Start date                          |                                                                                                                                                 |
+| Due date                        | Due date                            |                                                                                                                                                 |
+| Linked Issues                   | Links                               | شامل بک‌لینک به issue اصلی Jira                                                                                                                |
+| Sprint                          | Cycles                              | آیتم‌ها، تاریخ شروع و پایان رو هم منتقل می‌کنه                                                                                                 |
+| Components                      | Modules                             | آیتم‌ها رو هم منتقل می‌کنه                                                                                                                      |
+
+## همگام‌سازی Jira با planooo
+
+بعد از ایمپورت، اگه issue جدید یا آپدیت‌شده‌ای تو Jira باشه، می‌تونی راحت این تغییرات رو با planooo سینک کنی:
+
+1. به **Workspace settings** برو.
+2. از پنل سمت راست **Imports** رو انتخاب کن.
+3. کنار پروژه مورد نظر روی **Re run** کلیک کن.
+   ![Sync Jira](https://media.docs.plane.so/importers/jira/rerun-import.webp#center)
+
+</div>

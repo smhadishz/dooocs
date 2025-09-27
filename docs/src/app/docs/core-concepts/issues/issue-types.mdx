@@ -1,0 +1,155 @@
+---
+title: انواع آیتم کاری
+hide_title: true
+description: تو planooo برای هر تیم و جریان کاری، انواع آیتم کاری با ویژگی‌ها، آیکون و رنگ سفارشی بساز تا مدیریت پروژه‌ات راحت‌تر و حرفه‌ای‌تر بشه.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>انواع آیتم کاری رو اضافه، تنظیم و کنترل کن</h1>
+  <Tags tags={[{ name: "Pro", link: "https://planooo.so/pricing", additionalClass: "pro" }]} />
+</div>
+
+انواع آیتم کاری تو planooo یه دنیای جدید برای اضافه کردن، ویرایش و پیش بردن کارها باز می‌کنه. نوع پیش‌فرض آیتم کاری یعنی `Issue` برای شروع کار با planooo عالیه، اما هر چی پروژه‌ات پیشرفته‌تر بشه، نیاز داری اسم‌ها و ویژگی‌های مخصوص کار خودت رو داشته باشی.
+
+مثلاً تیم مارکتینگ شاید یه نوع آیتم کاری به اسم `Content` بخواد با ویژگی‌هایی مثل `Channel`، `SEO done?` و `Reviewer`—چیزهایی که تو آیتم پیش‌فرض نیست. تیم فنی هم شاید نوع `Bugs` رو بخواد با ویژگی‌هایی مثل `Version` و `Environment` تا هر باگ رو دقیق‌تر پیگیری کنه.
+
+انواع آیتم کاری این امکان رو می‌ده که هر مدل کاری رو تو پروژه‌ات پیاده کنی.
+
+<div style={{ position: "relative", paddingBottom: "calc(56.67989417989418% + 41px)", height: "0", width: "100%" }}>
+  <iframe
+    src="https://demo.arcade.software/V1jNWxXip4waqo9CgkO3?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true"
+    frameborder="0"
+    loading="lazy"
+    webkitallowfullscreen
+    mozallowfullscreen
+    allowfullscreen
+    style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", colorScheme: "light" }}
+    title="Set up your workspace"
+  ></iframe>
+</div>
+
+## ساخت انواع آیتم کاری
+
+:::warning
+وقتی این قابلیت رو برای پروژه planooo فعال کردی، دیگه نمی‌تونی غیرفعالش کنی.
+:::
+
+> **نقش:** فقط مدیر پروژه
+
+۱. روی آیکون … کنار اسم پروژه تو سایدبار کلیک کن و **Settings** رو بزن.
+۲. از پنل سمت راست **Work item Types** رو انتخاب کن.
+۳. روی **Enable** بزن تا بتونی انواع آیتم کاری بسازی.
+   ![Enable work item type](https://media.docs.plane.so/issues/enable-issue-types.webp#center)
+۴. نوع پیش‌فرض اسمش `Issue` هست. برای ساخت نوع جدید، روی **Add Work item Type** کلیک کن.
+   ![Add work item type](https://media.docs.plane.so/issues/add-issue-type.webp#center)
+۵. تو پنجره ساخت نوع جدید، اسم، توضیح، رنگ پس‌زمینه و آیکون رو انتخاب کن و روی **Create work item type** بزن.
+   ![Create work item type](https://media.docs.plane.so/issues/create-issue-type.webp#center)
+۶. دکمه فعال‌سازی رو روشن کن تا کاربرها موقع ساخت آیتم یا زیرآیتم، نوع آیتم رو انتخاب کنن.
+   ![Activate work item type](https://media.docs.plane.so/issues/activate-issue-type.webp#center)
+
+### نمونه‌هایی از انواع آیتم کاری
+
+- _تیم‌های توسعه IT_  
+  `Bug` `Improvement` `Epic` `Story`
+
+- _تیم‌های پشتیبانی IT_  
+  `Incident` `Change` `Service request` `New feature`
+
+- _مدیریت محصول_  
+  `Product launches` `User research` `Feature development` `Market analysis`
+
+- _واحدهای تولیدی (خودروسازی)_  
+  `Production planning`، `Material procurement`، `Quality control`، `Inventory management`
+
+- _آژانس‌های طراحی_  
+  `Revision requests` `Design drafting` `Client presentation` `Quality assurance`
+
+- _سازمان‌های مردم‌نهاد_  
+  `Grant writing` `Volunteer coordination` `Beneficiary management`
+
+## افزودن ویژگی سفارشی
+
+> **نقش:** فقط مدیر پروژه
+
+می‌تونی به نوع پیش‌فرض Issue و هر نوع جدیدی که ساختی، ویژگی سفارشی اضافه کنی.
+
+۱. زیر نوع آیتم کاری، روی **Add New Property** کلیک کن تا فیلد جدید بسازی.
+   ![Add new property](https://media.docs.plane.so/issues/add-new-property.webp#center)
+۲. برای ویژگی جدید، **Title**، **Description** و **Property type** رو مشخص کن.
+   ![Property details](https://media.docs.plane.so/issues/property-details.webp#center)
+۳. اگه می‌خوای فیلد اجباری باشه، تیک **Mandatory property** رو بزن. برای نمایش ویژگی تو آیتم‌ها هم تیک **Active** رو فعال کن.
+۴. روی **Create** بزن تا ویژگی به نوع آیتم اضافه بشه.
+
+:::warning
+قبل از حذف ویژگی، حتماً تیک **Active** رو بردار تا داده‌ها از دست نره.
+:::
+
+### انواع ویژگی‌ها
+
+این لیست همه نوع ویژگی و خصوصیت‌هایی هست که planooo برای ساخت فیلد سفارشی ارائه می‌ده:
+
+| نوع ویژگی           | خصوصیت‌ها                                 | توضیحات                                                                                 |
+| ------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **Text**            | Single line, Paragraph, Read-only          | ویژگی Read-only نمی‌تونه اجباری باشه. متن فقط تو data box وارد می‌شه.                   |
+| **Number**          | Default value                              | می‌تونی مقدار پیش‌فرض بدی.                                                             |
+| **Dropdown**        | Single select, Multi select, Add options   | مقادیر رو تو Add options وارد کن.                                                      |
+| **Boolean**         | True/False                                 | مقدار پیش‌فرض false هست و نمی‌تونه اجباری باشه.                                         |
+| **Date**            | Date Format                                | فرمت تاریخ یکسان تو همه ویژگی‌ها.                                                      |
+| **Member picker**   | Single Select, Multi select                | لیست همه اعضای پروژه رو نشون می‌ده.                                                    |
+
+### نمونه‌هایی از ویژگی سفارشی
+
+- _راه‌اندازی محصول_  
+  `Launch date` `Geography` `Budget` `Approval status` `Stakeholder`
+
+- _باگ_  
+  `Affected version` `Resolved version` `Environment` `Steps to reproduce` `Approval status` `Customer impact`
+
+- _تأیید نهایی طراحی_  
+  `Final design files` `Approval checklist` `Client approval date` `Responsible person`
+
+## استفاده از انواع آیتم کاری
+
+وقتی مدیر پروژه انواع آیتم کاری رو تنظیم کرد، هر عضو پروژه می‌تونه موقع ساخت آیتم یا زیرآیتم، نوع مورد نظر رو انتخاب کنه.
+
+- تو پنجره **Create new work item**، کاربر می‌تونه نوع آیتم رو از لیست بالا سمت چپ انتخاب کنه. به طور پیش‌فرض نوع `Issue` انتخاب شده و همه ویژگی‌های سیستمی و سفارشی رو نشون می‌ده.
+- با تغییر نوع آیتم، ویژگی‌های مربوط به همون نوع نمایش داده می‌شه.
+- سیستم مطمئن می‌شه همه ویژگی‌های اجباری قبل از ساخت آیتم پر شده باشه.
+  ![Use work item types](https://media.docs.plane.so/issues/use-issue-type.webp#center)
+
+موقع مشاهده آیتم‌ها، نوع آیتم با آیکون کنار عنوان نشون داده می‌شه تا راحت‌تر تشخیص بدی. هر ویژگی سفارشی هم که اضافه شده باشه تو لیست ویژگی‌ها میاد و تغییراتش تو لاگ فعالیت آیتم ثبت می‌شه.
+
+## تغییر نوع آیتم کاری
+
+هر وقت خواستی می‌تونی نوع آیتم رو عوض کنی. فقط کافیه:
+
+۱. آیتم مورد نظر رو باز کن.
+۲. سمت راست شناسه آیتم، روی **Switch work item type** کلیک کن یا از منوی سه‌نقطه (•••) گزینه **Edit** رو بزن تا پنجره **Update work item** باز بشه.
+   ![Switch work item type](https://media.docs.plane.so/issues/switch-issue-type.webp#center)
+۳. نوع جدید رو از لیست کنار اسم پروژه انتخاب کن.
+   ![Update work item type](https://media.docs.plane.so/issues/update-issue-type.webp#center)
+۴. روی **Update** بزن تا تغییرات ذخیره بشه.
+
+## ویرایش گروهی نوع آیتم کاری
+
+می‌تونی نوع چند آیتم رو همزمان تغییر بدی:
+
+۱. تو صفحه Work items، حالت **Spreadsheet** رو انتخاب کن.
+۲. آیتم‌هایی که می‌خوای تغییر بدی انتخاب کن.
+۳. پایین صفحه، منوی **Work item type** رو باز کن و نوع جدید رو انتخاب کن.
+   ![Bulk update work item types](https://media.docs.plane.so/issues/bulk-update-issue-types.webp#center)
+۴. روی **Update** بزن تا تغییرات اعمال بشه.
+
+## غیرفعال کردن نوع آیتم کاری
+
+می‌تونی ساخت آیتم جدید برای یه نوع خاص رو موقتاً متوقف کنی بدون اینکه آیتم‌های قبلی حذف بشن.
+
+۱. به صفحه **Work item types** تو تنظیمات پروژه برو.
+۲. سوییچ کنار نوع آیتم رو خاموش کن.
+   ![Disable work item types](https://media.docs.plane.so/issues/disable-issue-types.webp#center)
+
+</div>

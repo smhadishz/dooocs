@@ -1,0 +1,178 @@
+---
+title: GitHub
+hide_title: true
+description: planooo رو به GitHub وصل کن تا issueها و pull requestها رو همگام کنی. مخزن‌ها رو به پروژه‌ها وصل کن تا همه چیز دوطرفه و بی‌دردسر پیش بره.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>یکپارچه‌سازی با GitHub</h1>
+  <Tags tags={[{ name: "Pro", link: "https://planooo.so/pricing", additionalClass: "pro" }]} />
+</div>
+
+:::note[نسخه self-hosted GitHub]
+فعلاً فقط GitHub Cloud پشتیبانی می‌شه. پشتیبانی از GitHub Enterprise Server به‌زودی اضافه می‌شه.
+:::
+
+یکپارچه‌سازی GitHub با planooo باعث می‌شه مخزن‌های GitHub و پروژه‌های planooo همیشه همگام باشن. با این اتصال، issueها و pull requestها تو هر دو پلتفرم آپدیت می‌شن و همکاری تیمی خیلی راحت‌تر و سریع‌تر می‌شه. چه مدیریت کد، چه کارها یا هر دو، این اتصال باعث می‌شه تیم همیشه هماهنگ بمونه و لازم نباشه مدام بین پلتفرم‌ها جابجا شی.
+
+## راه‌اندازی یکپارچه‌سازی GitHub
+
+:::danger[نسخه self-hosted planooo (تجاری)]
+اگه planooo رو به صورت self-host اجرا می‌کنی، باید چند تنظیم اضافه انجام بدی تا GitHub integration فعال بشه. قبل از شروع، [راهنمای راه‌اندازی](https://developers.plane.so/self-hosting/govern/integrations/github) رو بخون.
+:::
+
+برای شروع باید اکانت، سازمان و مخزن‌های GitHub رو به planooo وصل کنی. مراحل زیر رو دنبال کن:
+
+1. [اتصال سازمان GitHub](/integrations/github#connect-github-organization)
+2. [اتصال اکانت شخصی GitHub](/integrations/github#connect-personal-github-account)
+3. [افزودن نگاشت مخزن](/integrations/github#add-repository-mappings)
+
+### اتصال سازمان GitHub
+
+سازمان GitHub رو به ورک‌اسپیس planooo وصل کن تا سینک مخزن‌ها فعال بشه. این مرحله برای فعال شدن همه امکانات GitHub-پلانوی ضروریه.
+
+![Connect GitHub](https://media.docs.plane.so/integrations/github/connect-github.webp#center)
+
+1. به [تنظیمات ورک‌اسپیس](/core-concepts/workspaces/overview#workspace-settings) برو.
+2. از پنل سمت راست **Integrations** رو انتخاب کن.
+3. **GitHub** رو پیدا کن و روی **Configure** بزن.
+4. تو بخش **Connect Organization** روی **Connect** کلیک کن.
+5. تو صفحه نصب GitHub app، سازمان مورد نظر رو انتخاب کن.
+6. انتخاب کن که همه مخزن‌ها یا فقط بعضی‌ها رو می‌خوای سینک کنی.
+7. روی **Install** بزن تا اتصال کامل بشه.
+8. بعد از تأیید، به planooo برمی‌گردی و سازمان GitHub به عنوان متصل نمایش داده می‌شه.
+
+### اتصال اکانت شخصی GitHub
+
+این مرحله باعث می‌شه بتونی با هویت شخصی GitHubت تو planooo روی issueها و pull requestها کامنت بذاری.
+
+وقتی این اتصال فعال باشه، کامنت‌هایی که تو planooo می‌ذاری تو GitHub با اکانت خودت ثبت می‌شن، وگرنه با نام `Plane GitHub App` یا اسم سفارشی GitHub app نمایش داده می‌شن.
+
+#### از تنظیمات ورک‌اسپیس
+
+ادمین‌ها می‌تونن اکانت شخصی GitHub رو از تنظیمات ورک‌اسپیس وصل کنن.
+
+![Connect personal account](https://media.docs.plane.so/integrations/github/connect-personal-account.webp#center)
+
+1. تو بخش **Connect personal account** زیر **Integrations** روی **Connect** بزن.
+2. دسترسی‌های لازم GitHub رو بررسی و تأیید کن.
+3. بعد از تأیید، وضعیت اتصال به‌روزرسانی می‌شه و اکانت شخصی متصل نمایش داده می‌شه.
+
+:::info
+فقط یک ادمین ورک‌اسپیس می‌تونه از این طریق اکانتش رو وصل کنه. بقیه باید از [Profile Settings](/integrations/github#from-profile-settings) اقدام کنن.
+:::
+
+#### از تنظیمات پروفایل
+
+اگه ادمین نیستی، می‌تونی از تنظیمات پروفایل اکانت شخصی GitHub رو وصل کنی.
+
+![Connect member personal account](https://media.docs.plane.so/integrations/github/connect-personal-account-member.webp#center)
+
+1. به [Profile settings](/core-concepts/account/settings) برو.
+2. تب **Connections** رو انتخاب کن.
+3. ورک‌اسپیس مورد نظر رو انتخاب کن.
+4. تو بخش GitHub روی **Connect** بزن تا به GitHub برای احراز هویت منتقل بشی.
+   :::info
+   اگه ورک‌اسپیس GitHub integration فعال نداشته باشه، نمی‌تونی اکانت شخصی رو وصل کنی. در این صورت با ادمین تماس بگیر.
+   :::
+5. بعد از اتصال، اکانت GitHub تو planooo نمایش داده می‌شه.
+
+### افزودن نگاشت مخزن
+
+بعد از اتصال GitHub به planooo، ادمین‌ها می‌تونن مخزن‌های GitHub رو به پروژه‌های planooo نگاشت کنن تا issueها و pull requestها درست سینک بشن.
+
+![Repository mapping](https://media.docs.plane.so/integrations/github/repository-mapping.webp#center)
+
+1. به بخش **Repository Mapping** زیر **Integrations** برو.
+2. روی **Add** بزن تا نگاشت جدید بسازی.
+   ![Sync repo and project](https://media.docs.plane.so/integrations/github/sync-repo-and-project.webp#center)
+3. تو پنجره بازشده:
+   - مخزن GitHub مورد نظر رو انتخاب کن.
+   - پروژه planooo مقصد رو انتخاب کن.
+   - نگاشت وضعیت pull requestها رو مشخص کن.
+4. روی **Continue** بزن.
+
+همه مخزن‌های متصل تو لیست نمایش داده می‌شن و هر وقت خواستی می‌تونی ویرایش یا حذفشون کنی.
+
+## سینک issueها
+
+بعد از راه‌اندازی GitHub integration، می‌تونی issueها رو بین planooo و GitHub سینک کنی. این سینک دوطرفه و بر اساس label انجام می‌شه؛ یعنی با اضافه شدن label خاص، issueها تو هر دو پلتفرم آپدیت می‌شن.
+
+### Github -> planooo
+
+1. به issue تو GitHub label `Plane` بده تا تو planooo ساخته و سینک بشه.
+   ![Add Plane label](https://media.docs.plane.so/integrations/github/add-plane-label.webp#center)
+2. planooo یه لینک به issue GitHub برمی‌گردونه و اتصال رو تأیید می‌کنه.
+   ![Synced issue from GitHub](https://media.docs.plane.so/integrations/github/synced-issue-from-github.webp#center)
+3. یه آیتم کاری جدید تو planooo ساخته می‌شه که به issue GitHub لینک داره.
+   ![Creates issue in Plane](https://media.docs.plane.so/integrations/github/creates-plane-issue.webp#center)
+
+### planooo -> GitHub
+
+1. به آیتم کاری تو planooo label `GitHub` بده تا تو GitHub سینک بشه.
+   ![Add GitHub label](https://media.docs.plane.so/integrations/github/add-github-label.webp#center)
+2. یه issue جدید تو GitHub ساخته می‌شه.
+   ![Creates issue in GitHub](https://media.docs.plane.so/integrations/github/create-github-issue.webp#center)
+3. issue GitHub هم به planooo لینک می‌شه.
+
+### چه چیزهایی سینک می‌شن؟
+
+این موارد به طور خودکار بین planooo و GitHub سینک می‌شن:
+
+| Property&nbsp;&nbsp; | Sync&nbsp;direction&nbsp;&nbsp; | توضیحات                                                                                                                                                                                                                                                               |
+| -------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title                | دوطرفه                          | هر تغییری تو هر پلتفرم، تو اون یکی هم اعمال می‌شه.                                                                                                                                                                           |
+| Description          | دوطرفه                          | محتوا همیشه بین planooo و GitHub یکی می‌مونه.                                                                                                                                                                                |
+| Assignees            | دوطرفه                          | کاربران بر اساس نگاشت اولیه سینک می‌شن. اگه کاربر نگاشت نشه، این فیلد خالی می‌مونه.                                                                                                                                           |
+| Labels               | دوطرفه                          | اگه لیبلی تو planooo نباشه، ساخته می‌شه (و برعکس).                                                                                                                                                                           |
+| States               | GitHub → planooo                | تغییرات وضعیت تو planooo به GitHub منتقل نمی‌شن، اما اگه issue تو GitHub بسته بشه، تو planooo به حالت Done می‌ره.                                                                       |
+| Comments             | دوطرفه                          | کامنت‌ها با منبع اصلی سینک می‌شن. اگه کاربر نگاشت نشه، کامنت با GitHub Bot ثبت می‌شه. برای اطلاعات بیشتر [اتصال اکانت شخصی GitHub](/integrations/github#connect-personal-github-account) رو ببین.                         |
+| Mentions             | دوطرفه                          | اگه کاربر نگاشت بشه، منشن هم سینک می‌شه؛ وگرنه لینک پروفایل GitHub اضافه می‌شه.                                                                                                       |
+| Issue links          | GitHub → planooo                | هر ارجاعی به issue تو توضیحات یا کامنت‌های GitHub، تو planooo با لینک مستقیم و نام مخزن/مالک نمایش داده می‌شه.                                                                         |
+
+## سینک pull requestها
+
+pull requestها هم با planooo سینک می‌شن تا پیگیری issueها تو کل چرخه توسعه دقیق بمونه.
+
+#### ارجاع بستن و آپدیت خودکار
+
+اگه pull request شامل ارجاع بستن به issueهای GitHub باشه (مثلاً `closes #14`)، هر آیتم کاری planooo که لینک شده باشه، خودکار با لینک PR آپدیت می‌شه. اگه PR مرج یا بسته بشه، وضعیت آیتم planooo هم بر اساس نگاشت workflow در [Repository mappings](/integrations/github#add-repository-mappings) آپدیت می‌شه.
+
+#### کلمات جادویی برای ارجاع issue
+
+می‌تونی از کلیدواژه‌های خاص تو pull requestهای GitHub استفاده کنی تا آیتم planooo آپدیت بشه.
+
+- **ارجاع بستن**  
+  این کلیدواژه‌ها موقع مرج یا بسته شدن PR، issueهای لینک‌شده رو می‌بندن.
+  **کلیدواژه‌ها**  
+  `close`، `closes`، `closed`، `closing`، `fix`، `fixes`، `fixed`، `resolve`، `resolves`، `resolved`، `complete`، `completes`، `completed`
+
+- **ارجاع غیر بستن**  
+  این کلیدواژه‌ها فقط وضعیت نگاشت‌شده رو حفظ می‌کنن اما issue رو نمی‌بندن.
+  **کلیدواژه‌ها**  
+  `ref`، `references`، `reference to`، `part of`، `related to`
+
+#### نگاشت چرخه عمر PR
+
+چرخه عمر pull request رو می‌تونی به [workflow stateها](/integrations/github#add-repository-mappings) تو planooo نگاشت کنی. وضعیت‌های زیر قابل نگاشت هستن:
+
+- PR به صورت draft ساخته می‌شه.
+- PR باز می‌شه.
+- درخواست review داده می‌شه.
+- PR تأیید و آماده مرج می‌شه.
+- PR با موفقیت مرج می‌شه.
+- PR بدون مرج بسته می‌شه.
+
+#### بک‌لینک issueها در pull request
+
+وقتی PR به آیتم کاری planooo ارجاع بده (چه ارجاع بستن چه غیر بستن)، planooo یه کامنت تأیید روی PR می‌ذاره تا همه بدونن کدوم issueها لینک شدن.
+
+---
+
+با یکپارچه‌سازی GitHub، planooo مدیریت issueها و pull requestها رو تو هر دو پلتفرم آسون و مؤثر می‌کنه. چه دنبال پیگیری پیشرفت باشی، چه سینک آپدیت‌ها یا مدیریت جریان کار، همیشه یه نمای شفاف از وضعیت پروژه‌ت داری.
+
+</div>
