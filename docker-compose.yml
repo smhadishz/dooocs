@@ -78,6 +78,24 @@ services:
       start_period: 30s
     command: --default-authentication-plugin=mysql_native_password
 
+  # Documentation Site (Docusaurus)
+  docs:
+    build:
+      context: ../docs-master
+      dockerfile: Dockerfile
+    ports:
+      - "3001:80"
+    container_name: planooo-docs
+    restart: unless-stopped
+    networks:
+      - planooo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
   # phpMyAdmin for database management
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest

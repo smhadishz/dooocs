@@ -15,8 +15,14 @@ A modern, scalable project management platform built with React, TypeScript, and
 - **UI Components**: Built with Radix UI and Tailwind CSS
 - **State Management**: TanStack Query for server state
 - **Routing**: React Router for client-side navigation
-- **Documentation**: Integrated Docusaurus documentation
 - **Performance**: Optimized builds with code splitting
+
+### Documentation Site
+- **Docusaurus**: Modern documentation platform
+- **MDX Support**: Rich content with React components
+- **Search**: Built-in search functionality
+- **Responsive**: Mobile-friendly design
+- **SEO Optimized**: Search engine friendly
 
 ### WordPress Blog
 - **Latest WordPress**: WordPress 6.4+ with PHP 8.2
@@ -66,6 +72,7 @@ docker-compose logs -f
 
 ### 4. Access Applications
 - **React App**: http://localhost:3000
+- **Documentation**: http://localhost:3001
 - **WordPress Blog**: http://localhost:8080
 - **phpMyAdmin**: http://localhost:8081
 
@@ -93,6 +100,7 @@ planooo/
 | Service | Port | Description |
 |---------|------|-------------|
 | React App | 3000 | Main application frontend |
+| Documentation | 3001 | Docusaurus documentation site |
 | WordPress | 8080 | Blog and CMS |
 | MySQL | 3306 | Database |
 | phpMyAdmin | 8081 | Database management |

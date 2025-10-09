@@ -52,6 +52,30 @@ services:
         reservations:
           memory: 256M
 
+  # Documentation Site (Docusaurus)
+  docs:
+    build:
+      context: ../docs-master
+      dockerfile: Dockerfile
+    container_name: planooo-docs
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    networks:
+      - planooo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 128M
+
   # WordPress Blog
   wordpress:
     build:
