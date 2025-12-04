@@ -33,16 +33,19 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nextjs -u 1001
 
-# Set proper permissions
+# Set proper permissions for non-root user
 RUN chown -R nextjs:nodejs /usr/share/nginx/html && \
     chown -R nextjs:nodejs /var/cache/nginx && \
     chown -R nextjs:nodejs /var/log/nginx && \
-    chown -R nextjs:nodejs /etc/nginx/conf.d
+    chown -R nextjs:nodejs /etc/nginx/conf.d && \
+    touch /var/run/nginx.pid && \
+    chown -R nextjs:nodejs /var/run/nginx.pid
 
 # Switch to non-root user
 USER nextjs
 
-# Expose port 80
+# Expose port 8080 (non-root user cannot bind to port 80)
+EXPOSE 8080
 EXPOSE 80
 
 # Add health check
