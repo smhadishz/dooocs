@@ -29,8 +29,9 @@ COPY --from=builder /app/build /usr/share/nginx/html
 # Copy custom nginx configuration for SPA routing
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Fix nginx.conf to use /tmp for pid file (works with non-root user)
-RUN sed -i 's|pid /run/nginx.pid;|pid /tmp/nginx.pid;|g' /etc/nginx/nginx.conf || true
+# Copy custom entrypoint script
+COPY docker-entrypoint.sh /docker-entrypoint-custom.sh
+RUN chmod +x /docker-entrypoint-custom.sh
 
 # Expose port 80
 EXPOSE 80
@@ -38,6 +39,9 @@ EXPOSE 80
 # Add health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD curl -f http://localhost/ || exit 1
+
+# Use custom entrypoint to fix nginx.conf at runtime
+ENTRYPOINT ["/docker-entrypoint-custom.sh"]
 
 # Start nginx
 CMD ["nginx", "-g", "daemon off;"]
