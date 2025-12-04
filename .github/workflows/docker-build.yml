@@ -77,7 +77,7 @@ jobs:
         output-file: sbom-react-app.spdx.json
 
     - name: Upload SBOM
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v5
       with:
         name: sbom-react-app
         path: sbom-react-app.spdx.json
