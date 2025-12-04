@@ -29,6 +29,9 @@ COPY --from=builder /app/build /usr/share/nginx/html
 # Copy custom nginx configuration for SPA routing
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
+# Fix nginx.conf to use /tmp for pid file (works with non-root user)
+RUN sed -i 's|pid /run/nginx.pid;|pid /tmp/nginx.pid;|g' /etc/nginx/nginx.conf || true
+
 # Expose port 80
 EXPOSE 80
 
