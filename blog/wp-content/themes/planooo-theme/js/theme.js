@@ -1,484 +1,460 @@
 /**
- * Planooo Theme JavaScript - EXACT React app functionality
+ * Planooo Project Management Theme JavaScript
  */
 
-(function() {
-    'use strict';
-
-    // Dark mode functionality
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Initialize theme
+    initDarkMode();
+    initSmoothScrolling();
+    initProjectCards();
+    initProgressBars();
+    initNotifications();
+    initMobileMenu();
+    
+    // Dark Mode Toggle
     function initDarkMode() {
         const darkModeToggle = document.getElementById('dark-mode-toggle');
-        const mobileDarkModeToggle = document.getElementById('mobile-dark-mode-toggle');
         const html = document.documentElement;
         
         // Check for saved theme preference or default to system preference
         const savedTheme = localStorage.getItem('theme');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         
-        // Set initial theme based on saved preference or system preference
+        // Set initial theme
         if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
             html.classList.add('dark');
-            updateToggleStates(true);
+            updateToggleIcon(true);
         } else {
             html.classList.remove('dark');
-            updateToggleStates(false);
+            updateToggleIcon(false);
+        }
+        
+        // Toggle theme on button click
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', function() {
+                html.classList.toggle('dark');
+                const isDark = html.classList.contains('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                updateToggleIcon(isDark);
+                
+                // Add animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
         }
         
         // Listen for system theme changes
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        mediaQuery.addEventListener('change', (e) => {
-            // Only auto-switch if user hasn't manually set a preference
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
             if (!localStorage.getItem('theme')) {
                 if (e.matches) {
                     html.classList.add('dark');
-                    updateToggleStates(true);
+                    updateToggleIcon(true);
                 } else {
                     html.classList.remove('dark');
-                    updateToggleStates(false);
+                    updateToggleIcon(false);
                 }
             }
         });
+    }
+    
+    function updateToggleIcon(isDark) {
+        const toggle = document.getElementById('dark-mode-toggle');
+        if (!toggle) return;
         
-        // Toggle dark mode function
-        function toggleDarkMode() {
-            const isDark = html.classList.contains('dark');
-            
+        const icon = toggle.querySelector('svg path');
+        if (icon) {
             if (isDark) {
-                html.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-                updateToggleStates(false);
+                // Sun icon for light mode
+                icon.setAttribute('d', 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z');
             } else {
-                html.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-                updateToggleStates(true);
+                // Moon icon for dark mode
+                icon.setAttribute('d', 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z');
             }
-        }
-        
-        // Update toggle button states
-        function updateToggleStates(isDark) {
-            if (darkModeToggle) {
-                darkModeToggle.setAttribute('aria-checked', isDark ? 'true' : 'false');
-                // Update icon based on current state
-                if (isDark) {
-                    darkModeToggle.innerHTML = `
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        </svg>
-                    `;
-                } else {
-                    darkModeToggle.innerHTML = `
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                        </svg>
-                    `;
-                }
-            }
-            
-            if (mobileDarkModeToggle) {
-                mobileDarkModeToggle.setAttribute('aria-checked', isDark ? 'true' : 'false');
-                if (isDark) {
-                    mobileDarkModeToggle.innerHTML = `
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        </svg>
-                        حالت روشن
-                    `;
-                } else {
-                    mobileDarkModeToggle.innerHTML = `
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                        </svg>
-                        حالت تاریک
-                    `;
-                }
-            }
-        }
-        
-        // Desktop dark mode toggle
-        if (darkModeToggle) {
-            darkModeToggle.addEventListener('click', toggleDarkMode);
-        }
-        
-        // Mobile dark mode toggle
-        if (mobileDarkModeToggle) {
-            mobileDarkModeToggle.addEventListener('click', toggleDarkMode);
         }
     }
-
-    // Mobile menu functionality
-    function initMobileMenu() {
-        const mobileMenuButton = document.querySelector('[onclick="toggleMobileMenu()"]');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        if (mobileMenuButton && mobileMenu) {
-            mobileMenuButton.addEventListener('click', function(e) {
+    
+    // Smooth Scrolling
+    function initSmoothScrolling() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                toggleMobileMenu();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
-        }
-    }
-
-    // Global toggle function for mobile menu
-    window.toggleMobileMenu = function() {
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenu) {
-            mobileMenu.classList.toggle('hidden');
-        }
-    };
-
-    // Articles sorting functionality
-    function initArticlesSorting() {
-        const sortButtons = document.querySelectorAll('[data-sort]');
-        const articlesContainer = document.querySelector('.articles-container');
-        
-        if (sortButtons.length && articlesContainer) {
-            sortButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const sortType = this.getAttribute('data-sort');
-                    
-                    // Remove active class from all buttons
-                    sortButtons.forEach(btn => btn.classList.remove('active'));
-                    // Add active class to clicked button
-                    this.classList.add('active');
-                    
-                    // Sort articles based on type
-                    sortArticles(sortType);
-                });
-            });
-        }
-    }
-
-    // Sort articles function
-    function sortArticles(sortType) {
-        const articlesContainer = document.querySelector('.articles-container');
-        if (!articlesContainer) return;
-        
-        const articles = Array.from(articlesContainer.children);
-        
-        articles.sort((a, b) => {
-            if (sortType === 'popular') {
-                const viewsA = parseInt(a.getAttribute('data-views') || '0');
-                const viewsB = parseInt(b.getAttribute('data-views') || '0');
-                return viewsB - viewsA;
-            } else if (sortType === 'recent') {
-                const dateA = new Date(a.getAttribute('data-date') || '');
-                const dateB = new Date(b.getAttribute('data-date') || '');
-                return dateB - dateA;
-            }
-            return 0;
-        });
-        
-        // Reorder articles in container
-        articles.forEach(article => {
-            articlesContainer.appendChild(article);
         });
     }
-
-    // Category filtering
-    function initCategoryFilter() {
-        const categoryLinks = document.querySelectorAll('.category-filter a');
-        const articlesContainer = document.querySelector('.articles-container');
+    
+    // Project Cards Animation
+    function initProjectCards() {
+        const projectCards = document.querySelectorAll('.project-card');
         
-        if (categoryLinks.length && articlesContainer) {
-            categoryLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    const category = this.getAttribute('data-category');
-                    
-                    // Remove active class from all category links
-                    categoryLinks.forEach(l => l.classList.remove('active'));
-                    // Add active class to clicked link
-                    this.classList.add('active');
-                    
-                    // Filter articles by category
-                    filterArticlesByCategory(category);
-                });
-            });
-        }
-    }
-
-    // Filter articles by category
-    function filterArticlesByCategory(category) {
-        const articles = document.querySelectorAll('.article-card');
-        
-        articles.forEach(article => {
-            const articleCategory = article.getAttribute('data-category');
-            
-            if (category === 'all' || articleCategory === category) {
-                article.style.display = 'block';
-            } else {
-                article.style.display = 'none';
-            }
-        });
-    }
-
-    // Intersection Observer for animations
-    function initScrollAnimations() {
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
+        // Intersection Observer for animation
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-slide-in-up');
-                    observer.unobserve(entry.target);
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
                 }
             });
-        }, observerOptions);
-
-        // Observe elements for animation
-        const animateElements = document.querySelectorAll('.project-card, .kanban-item, .timeline-item, .metric-card, .article-card');
-        animateElements.forEach((el, index) => {
-            el.style.animationDelay = `${index * 0.1}s`;
-            observer.observe(el);
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        projectCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+        
+        // Hover effects
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
         });
     }
-
-    // Progress bar animations
+    
+    // Progress Bars Animation
     function initProgressBars() {
-        const progressBars = document.querySelectorAll('.project-progress-bar');
+        const progressBars = document.querySelectorAll('.progress-bar');
         
-        const progressObserver = new IntersectionObserver((entries) => {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const progressBar = entry.target;
-                    const width = progressBar.getAttribute('data-progress') || '0';
-                    progressBar.style.setProperty('--progress-width', width + '%');
-                    progressBar.style.width = width + '%';
-                    progressObserver.unobserve(progressBar);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        progressBars.forEach(bar => progressObserver.observe(bar));
-    }
-
-    // Kanban drag and drop functionality
-    function initKanbanDragDrop() {
-        const kanbanItems = document.querySelectorAll('.kanban-item');
-        const kanbanColumns = document.querySelectorAll('.kanban-column');
-
-        kanbanItems.forEach(item => {
-            item.draggable = true;
-            
-            item.addEventListener('dragstart', (e) => {
-                e.dataTransfer.setData('text/plain', item.id);
-                item.classList.add('dragging');
-            });
-
-            item.addEventListener('dragend', () => {
-                item.classList.remove('dragging');
-            });
-        });
-
-        kanbanColumns.forEach(column => {
-            column.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                column.classList.add('drag-over');
-            });
-
-            column.addEventListener('dragleave', () => {
-                column.classList.remove('drag-over');
-            });
-
-            column.addEventListener('drop', (e) => {
-                e.preventDefault();
-                column.classList.remove('drag-over');
-                
-                const itemId = e.dataTransfer.getData('text/plain');
-                const item = document.getElementById(itemId);
-                
-                if (item && column !== item.parentElement) {
-                    column.appendChild(item);
-                    
-                    // Add animation
-                    item.style.transform = 'scale(1.05)';
+                    const progress = entry.target.style.width;
+                    entry.target.style.width = '0%';
                     setTimeout(() => {
-                        item.style.transform = 'scale(1)';
-                    }, 200);
+                        entry.target.style.width = progress;
+                    }, 300);
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+        
+        progressBars.forEach(bar => {
+            observer.observe(bar);
+        });
+    }
+    
+    // Notifications System
+    function initNotifications() {
+        // Create notification container
+        const notificationContainer = document.createElement('div');
+        notificationContainer.id = 'notification-container';
+        notificationContainer.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        `;
+        document.body.appendChild(notificationContainer);
+        
+        // Global notification function
+        window.showNotification = function(message, type = 'info', duration = 3000) {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                padding: 12px 16px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                word-wrap: break-word;
+            `;
+            notification.textContent = message;
+            
+            notificationContainer.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Auto remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, duration);
+        };
+    }
+    
+    // Header scroll effect
+    function initHeaderScroll() {
+        const header = document.querySelector('.site-header');
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 100) {
+                header.style.background = 'hsl(var(--background) / 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'hsl(var(--background) / 0.8)';
+                header.style.backdropFilter = 'blur(12px)';
+            }
+            
+            // Hide/show header on scroll
+            if (currentScrollY > lastScrollY && currentScrollY > 200) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+    }
+    
+    initHeaderScroll();
+    
+    // Button loading states
+    function initButtonLoading() {
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.href && !this.href.includes('#')) {
+                    const originalText = this.textContent;
+                    this.innerHTML = '<span style="display: inline-block; width: 16px; height: 16px; border: 2px solid transparent; border-top: 2px solid currentColor; border-radius: 50%; animation: spin 1s linear infinite;"></span> در حال بارگذاری...';
+                    this.style.pointerEvents = 'none';
+                    
+                    // Add spin animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes spin {
+                            0% { transform: rotate(0deg); }
+                            100% { transform: rotate(360deg); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Reset after 3 seconds (fallback)
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.pointerEvents = 'auto';
+                    }, 3000);
                 }
             });
         });
     }
-
-    // Floating action button
-    function initFloatingAction() {
-        const fab = document.createElement('div');
-        fab.className = 'floating-action';
-        fab.innerHTML = `
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-            </svg>
-        `;
-        
-        fab.addEventListener('click', () => {
-            // Scroll to top with smooth animation
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
+    
+    initButtonLoading();
+    
+    // Project status updates
+    function initProjectUpdates() {
+        document.querySelectorAll('.project-status').forEach(status => {
+            status.addEventListener('click', function() {
+                const projectCard = this.closest('.project-card');
+                const projectTitle = projectCard.querySelector('h3').textContent;
+                
+                // Show status change modal (simplified)
+                const newStatus = prompt(`تغییر وضعیت پروژه "${projectTitle}" به:`, this.textContent.trim());
+                if (newStatus) {
+                    this.textContent = newStatus;
+                    showNotification('وضعیت پروژه به‌روزرسانی شد', 'success');
+                }
             });
         });
-
-        document.body.appendChild(fab);
-
-        // Show/hide based on scroll position
-        let isVisible = false;
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300 && !isVisible) {
-                fab.style.display = 'flex';
-                fab.style.opacity = '0';
-                fab.style.transform = 'scale(0.8)';
-                setTimeout(() => {
-                    fab.style.opacity = '1';
-                    fab.style.transform = 'scale(1)';
-                }, 10);
-                isVisible = true;
-            } else if (window.scrollY <= 300 && isVisible) {
-                fab.style.opacity = '0';
-                fab.style.transform = 'scale(0.8)';
-                setTimeout(() => {
-                    fab.style.display = 'none';
-                }, 300);
-                isVisible = false;
+    }
+    
+    initProjectUpdates();
+    
+    // Keyboard shortcuts
+    function initKeyboardShortcuts() {
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + K for search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                showNotification('جستجو (در حال توسعه)', 'info');
+            }
+            
+            // Ctrl/Cmd + D for dark mode toggle
+            if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                e.preventDefault();
+                document.getElementById('dark-mode-toggle')?.click();
             }
         });
     }
-
-    // Interactive card effects
-    function initInteractiveCards() {
-        const cards = document.querySelectorAll('.interactive-card, .project-card');
+    
+    initKeyboardShortcuts();
+    
+    // Performance monitoring
+    function initPerformanceMonitoring() {
+        // Monitor page load time
+        window.addEventListener('load', function() {
+            const loadTime = performance.now();
+            if (loadTime > 3000) {
+                console.warn('صفحه در ' + Math.round(loadTime) + ' میلی‌ثانیه بارگذاری شد');
+            }
+        });
         
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                card.style.transform = 'translateY(-8px) scale(1.02)';
+        // Monitor scroll performance
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            scrollTimeout = setTimeout(function() {
+                // Scroll ended
+            }, 150);
+        });
+    }
+    
+    initPerformanceMonitoring();
+    
+    // Initialize tooltips
+    function initTooltips() {
+        document.querySelectorAll('[title]').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                const tooltip = document.createElement('div');
+                tooltip.className = 'tooltip';
+                tooltip.textContent = this.title;
+                tooltip.style.cssText = `
+                    position: absolute;
+                    background: hsl(var(--foreground));
+                    color: hsl(var(--background));
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    font-size: 12px;
+                    z-index: 1000;
+                    pointer-events: none;
+                    opacity: 0;
+                    transition: opacity 0.2s ease;
+                `;
+                
+                document.body.appendChild(tooltip);
+                
+                const rect = this.getBoundingClientRect();
+                tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+                tooltip.style.top = rect.top - tooltip.offsetHeight - 8 + 'px';
+                
+                setTimeout(() => {
+                    tooltip.style.opacity = '1';
+                }, 100);
+                
+                this.addEventListener('mouseleave', function() {
+                    tooltip.style.opacity = '0';
+                    setTimeout(() => {
+                        if (tooltip.parentNode) {
+                            tooltip.parentNode.removeChild(tooltip);
+                        }
+                    }, 200);
+                }, { once: true });
+            });
+        });
+    }
+    
+    initTooltips();
+    
+    // Mobile Menu
+    function initMobileMenu() {
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuToggle && mobileMenu) {
+            mobileMenuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                
+                // Toggle hamburger icon
+                const icon = this.querySelector('svg path');
+                if (mobileMenu.classList.contains('active')) {
+                    // Close icon
+                    icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                } else {
+                    // Hamburger icon
+                    icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                }
             });
             
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'translateY(0) scale(1)';
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!mobileMenuToggle.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileMenuToggle.querySelector('svg path');
+                    icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                }
             });
-        });
+            
+            // Close menu when clicking on a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileMenuToggle.querySelector('svg path');
+                    icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                });
+            });
+        }
     }
+    
+    // Welcome message
+    setTimeout(() => {
+        if (!localStorage.getItem('planooo_welcome_shown')) {
+            showNotification('به Planooo خوش آمدید! 🎉', 'success', 5000);
+            localStorage.setItem('planooo_welcome_shown', 'true');
+        }
+    }, 1000);
+    
+});
 
-    // Parallax effect for hero section
-    function initParallaxEffect() {
-        const heroSection = document.querySelector('.hero-section');
-        if (!heroSection) return;
-
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const parallax = scrolled * 0.5;
-            heroSection.style.transform = `translateY(${parallax}px)`;
-        });
-    }
-
-    // Typing animation for hero text
-    function initTypingAnimation() {
-        const heroTitle = document.querySelector('.hero-title .gradient-text');
-        if (!heroTitle) return;
-
-        const text = heroTitle.textContent;
-        heroTitle.textContent = '';
-        heroTitle.style.borderRight = '2px solid hsl(var(--primary))';
-        
-        let i = 0;
-        const typeWriter = () => {
-            if (i < text.length) {
-                heroTitle.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 100);
-            } else {
-                setTimeout(() => {
-                    heroTitle.style.borderRight = 'none';
-                }, 1000);
+// Global utility functions
+window.PlanoooUtils = {
+    // Format date
+    formatDate: function(date) {
+        return new Intl.DateTimeFormat('fa-IR').format(new Date(date));
+    },
+    
+    // Format number
+    formatNumber: function(num) {
+        return new Intl.NumberFormat('fa-IR').format(num);
+    },
+    
+    // Debounce function
+    debounce: function(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    },
+    
+    // Throttle function
+    throttle: function(func, limit) {
+        let inThrottle;
+        return function() {
+            const args = arguments;
+            const context = this;
+            if (!inThrottle) {
+                func.apply(context, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
             }
         };
-        
-        setTimeout(typeWriter, 500);
     }
-
-    // Counter animation for metrics
-    function initCounterAnimation() {
-        const counters = document.querySelectorAll('.metric-value');
-        
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counter = entry.target;
-                    const target = parseInt(counter.textContent);
-                    const increment = target / 50;
-                    let current = 0;
-                    
-                    const updateCounter = () => {
-                        if (current < target) {
-                            current += increment;
-                            counter.textContent = Math.ceil(current);
-                            requestAnimationFrame(updateCounter);
-                        } else {
-                            counter.textContent = target;
-                        }
-                    };
-                    
-                    updateCounter();
-                    counterObserver.unobserve(counter);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        counters.forEach(counter => counterObserver.observe(counter));
-    }
-
-    // Search functionality with debouncing
-    function initSearchFunctionality() {
-        const searchInput = document.querySelector('input[type="text"][placeholder*="جستجو"]');
-        if (!searchInput) return;
-
-        let searchTimeout;
-        searchInput.addEventListener('input', (e) => {
-            clearTimeout(searchTimeout);
-            searchTimeout = setTimeout(() => {
-                const query = e.target.value.toLowerCase();
-                const articles = document.querySelectorAll('.article-card, .kanban-item');
-                
-                articles.forEach(article => {
-                    const title = article.querySelector('h2, h3, .kanban-title')?.textContent.toLowerCase() || '';
-                    const content = article.textContent.toLowerCase();
-                    
-                    if (title.includes(query) || content.includes(query)) {
-                        article.style.display = 'block';
-                        article.style.animation = 'fadeIn 0.3s ease';
-                    } else {
-                        article.style.display = 'none';
-                    }
-                });
-            }, 300);
-        });
-    }
-
-    // Initialize all functionality when DOM is ready
-    function init() {
-        initDarkMode();
-        initMobileMenu();
-        initArticlesSorting();
-        initCategoryFilter();
-        initScrollAnimations();
-        initProgressBars();
-        initKanbanDragDrop();
-        initFloatingAction();
-        initInteractiveCards();
-        initParallaxEffect();
-        initTypingAnimation();
-        initCounterAnimation();
-        initSearchFunctionality();
-    }
-
-    // Run initialization when DOM is ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
-
-})();
+};

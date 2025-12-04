@@ -1,173 +1,175 @@
-<?php
-/**
- * The main template file
- * 
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- */
+<?php get_header(); ?>
 
-get_header(); ?>
-
-<main class="min-h-screen bg-background">
-    <div class="container mx-auto px-4 py-8">
-        <!-- Page Header -->
-        <div class="text-center mb-12">
-            <h1 class="text-4xl font-bold text-foreground mb-4">بلاگ Planooo</h1>
-            <p class="text-muted-foreground text-lg max-w-2xl mx-auto">
-                مجموعه‌ای از بهترین مقالات و راهنماهای مدیریت پروژه، کار تیمی و بهره‌وری
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">مدیریت پروژه‌های خود را متحول کنید</h1>
+            <p class="hero-subtitle">
+                با Planooo، تیم‌تان را هماهنگ کنید، وظایف را پیگیری کنید و پروژه‌ها را با موفقیت به پایان برسانید
             </p>
-        </div>
-
-        <!-- Sorting and Filtering Controls -->
-        <div class="flex flex-col lg:flex-row gap-6 mb-8">
-            <!-- Sorting Buttons -->
-            <div class="flex flex-wrap gap-3">
-                <button data-sort="recent" 
-                        class="sort-btn active px-4 py-2 rounded-lg border border-border bg-card text-foreground hover:bg-accent transition-colors">
-                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    جدیدترین
-                </button>
-                <button data-sort="popular" 
-                        class="sort-btn px-4 py-2 rounded-lg border border-border bg-card text-foreground hover:bg-accent transition-colors">
-                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                    محبوب‌ترین
-                </button>
-            </div>
-
-            <!-- Category Filter -->
-            <div class="category-filter flex flex-wrap gap-2">
-                <a href="<?php echo esc_url(home_url('/')); ?>" 
-                   data-category="all"
-                   class="category-link active px-3 py-2 rounded-lg border border-border bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
-                    همه
+            <div class="flex items-center justify-center gap-4 mt-8">
+                <a href="<?php echo esc_url(home_url('/projects')); ?>" class="btn btn-primary">
+                    شروع پروژه جدید
                 </a>
-                <?php
-                $categories = get_categories(['hide_empty' => true]);
-                foreach ($categories as $category) {
-                    ?>
-                    <a href="<?php echo esc_url(get_category_link($category->term_id)); ?>" 
-                       data-category="<?php echo esc_attr($category->slug); ?>"
-                       class="category-link px-3 py-2 rounded-lg border border-border bg-card text-foreground hover:bg-accent transition-colors">
-                        <?php echo esc_html($category->name); ?>
-                    </a>
-                    <?php
-                }
-                ?>
+                <a href="<?php echo esc_url(home_url('/demo')); ?>" class="btn btn-secondary">
+                    مشاهده دمو
+                </a>
             </div>
         </div>
-
-        <!-- Articles Grid -->
-        <div class="articles-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <?php if (have_posts()) : ?>
-                <?php while (have_posts()) : the_post(); ?>
-                    <article class="article-card bg-card border border-border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-                             data-views="<?php echo esc_attr(planooo_get_post_views(get_the_ID())); ?>"
-                             data-date="<?php echo esc_attr(get_the_date('c')); ?>"
-                             data-category="<?php echo esc_attr(get_the_category()[0]->slug ?? ''); ?>">
-                        
-                        <!-- Article Image -->
-                        <?php if (has_post_thumbnail()) : ?>
-                            <div class="aspect-video overflow-hidden">
-                                <a href="<?php the_permalink(); ?>">
-                                    <?php the_post_thumbnail('medium', ['class' => 'w-full h-full object-cover hover:scale-105 transition-transform duration-300']); ?>
-                                </a>
-                            </div>
-                        <?php else : ?>
-                            <div class="aspect-video bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center">
-                                <svg class="w-16 h-16 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                                </svg>
-                            </div>
-                        <?php endif; ?>
-
-                        <!-- Article Content -->
-                        <div class="p-6">
-                            <!-- Category -->
-                            <?php
-                            $categories = get_the_category();
-                            if ($categories) :
-                                $category = $categories[0];
-                                ?>
-                                <a href="<?php echo esc_url(get_category_link($category->term_id)); ?>" 
-                                   class="inline-block px-2 py-1 text-xs font-medium text-primary bg-primary/10 rounded-md hover:bg-primary/20 transition-colors mb-3">
-                                    <?php echo esc_html($category->name); ?>
-                                </a>
-                            <?php endif; ?>
-
-                            <!-- Title -->
-                            <h2 class="text-xl font-semibold text-foreground mb-3 line-clamp-2">
-                                <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors">
-                                    <?php the_title(); ?>
-                                </a>
-                            </h2>
-
-                            <!-- Excerpt -->
-                            <p class="text-muted-foreground text-sm line-clamp-3 mb-4">
-                                <?php echo wp_trim_words(get_the_excerpt(), 20, '...'); ?>
-                            </p>
-
-                            <!-- Meta Information -->
-                            <div class="flex items-center justify-between text-sm text-muted-foreground">
-                                <div class="flex items-center space-x-4 space-x-reverse">
-                                    <!-- Views -->
-                                    <span class="flex items-center">
-                                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                        </svg>
-                                        <?php echo number_format(planooo_get_post_views(get_the_ID())); ?>
-                                    </span>
-                                    
-                                    <!-- Date -->
-                                    <span class="flex items-center">
-                                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                        </svg>
-                                        <?php echo get_the_date('j F Y'); ?>
-                                    </span>
-                                </div>
-
-                                <!-- Read More -->
-                                <a href="<?php the_permalink(); ?>" 
-                                   class="text-primary hover:text-primary-foreground font-medium transition-colors">
-                                    ادامه مطلب
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                <?php endwhile; ?>
-            <?php else : ?>
-                <!-- No Posts Found -->
-                <div class="col-span-full text-center py-12">
-                    <svg class="w-16 h-16 text-muted-foreground mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                    </svg>
-                    <h3 class="text-xl font-semibold text-foreground mb-2">مقاله‌ای یافت نشد</h3>
-                    <p class="text-muted-foreground">در حال حاضر مقاله‌ای در بلاگ وجود ندارد.</p>
-                </div>
-            <?php endif; ?>
-        </div>
-
-        <!-- Pagination -->
-        <?php if (get_next_posts_link() || get_previous_posts_link()) : ?>
-            <div class="mt-12 flex justify-center">
-                <nav class="flex items-center space-x-2 space-x-reverse">
-                    <?php
-                    echo paginate_links([
-                        'prev_text' => '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>',
-                        'next_text' => '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>',
-                        'class' => 'px-3 py-2 rounded-lg border border-border bg-card text-foreground hover:bg-accent transition-colors',
-                        'current' => 'bg-primary text-primary-foreground border-primary'
-                    ]);
-                    ?>
-                </nav>
-            </div>
-        <?php endif; ?>
     </div>
-</main>
+</section>
+
+<!-- Dashboard Stats -->
+<section class="p-4">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">پروژه‌های فعال</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">48</div>
+                <div class="stat-label">وظایف تکمیل شده</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">اعضای تیم</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">94%</div>
+                <div class="stat-label">نرخ موفقیت</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Projects -->
+<section class="p-4">
+    <div class="container">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-bold">پروژه‌های اخیر</h2>
+            <a href="<?php echo esc_url(home_url('/projects')); ?>" class="btn btn-secondary btn-sm">
+                مشاهده همه
+            </a>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Project Card 1 -->
+            <div class="project-card">
+                <div class="project-status status-active">
+                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    در حال انجام
+                </div>
+                <h3 class="text-lg font-semibold mb-2">طراحی وب‌سایت جدید</h3>
+                <p class="text-sm text-gray-600 mb-4">طراحی و توسعه وب‌سایت شرکتی با فناوری‌های مدرن</p>
+                
+                <div class="progress">
+                    <div class="progress-bar" style="width: 75%"></div>
+                </div>
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                    <span>75% تکمیل شده</span>
+                    <span>15 روز باقی‌مانده</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="team-members">
+                        <div class="team-avatar">ع</div>
+                        <div class="team-avatar">س</div>
+                        <div class="team-avatar">م</div>
+                        <div class="team-avatar">+2</div>
+                    </div>
+                    <div class="text-sm text-gray-500">تاریخ: 1403/01/15</div>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-card">
+                <div class="project-status status-pending">
+                    <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                    در انتظار
+                </div>
+                <h3 class="text-lg font-semibold mb-2">اپلیکیشن موبایل</h3>
+                <p class="text-sm text-gray-600 mb-4">توسعه اپلیکیشن iOS و Android برای مدیریت پروژه</p>
+                
+                <div class="progress">
+                    <div class="progress-bar" style="width: 30%"></div>
+                </div>
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                    <span>30% تکمیل شده</span>
+                    <span>45 روز باقی‌مانده</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="team-members">
+                        <div class="team-avatar">ر</div>
+                        <div class="team-avatar">ن</div>
+                        <div class="team-avatar">+1</div>
+                    </div>
+                    <div class="text-sm text-gray-500">تاریخ: 1403/02/01</div>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-card">
+                <div class="project-status status-completed">
+                    <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                    تکمیل شده
+                </div>
+                <h3 class="text-lg font-semibold mb-2">سیستم CRM</h3>
+                <p class="text-sm text-gray-600 mb-4">پیاده‌سازی سیستم مدیریت ارتباط با مشتری</p>
+                
+                <div class="progress">
+                    <div class="progress-bar" style="width: 100%"></div>
+                </div>
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                    <span>100% تکمیل شده</span>
+                    <span>تکمیل شده</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="team-members">
+                        <div class="team-avatar">ف</div>
+                        <div class="team-avatar">ح</div>
+                        <div class="team-avatar">+3</div>
+                    </div>
+                    <div class="text-sm text-gray-500">تاریخ: 1402/12/20</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="p-4">
+    <div class="container">
+        <h2 class="text-2xl font-bold mb-4">اقدامات سریع</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3 class="text-lg font-semibold mb-2">پروژه جدید</h3>
+                <p class="text-sm text-gray-600 mb-4">شروع یک پروژه جدید و تعریف اهداف</p>
+                <a href="<?php echo esc_url(home_url('/projects/new')); ?>" class="btn btn-primary w-full">
+                    ایجاد پروژه
+                </a>
+            </div>
+
+            <div class="card">
+                <h3 class="text-lg font-semibold mb-2">وظیفه جدید</h3>
+                <p class="text-sm text-gray-600 mb-4">اضافه کردن وظیفه جدید به پروژه</p>
+                <a href="<?php echo esc_url(home_url('/tasks/new')); ?>" class="btn btn-primary w-full">
+                    ایجاد وظیفه
+                </a>
+            </div>
+
+            <div class="card">
+                <h3 class="text-lg font-semibold mb-2">گزارش‌گیری</h3>
+                <p class="text-sm text-gray-600 mb-4">مشاهده گزارش‌های عملکرد و پیشرفت</p>
+                <a href="<?php echo esc_url(home_url('/reports')); ?>" class="btn btn-primary w-full">
+                    مشاهده گزارش‌ها
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 
 <?php get_footer(); ?>

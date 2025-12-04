@@ -1,552 +1,391 @@
 <?php get_header(); ?>
 
-<main class="site-content">
-    <!-- Enhanced Project Management Hero Section -->
-    <section class="hero-section relative overflow-hidden">
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
         <div class="hero-content">
-            <div class="text-center space-y-8 animate-fade-in">
-                <!-- Animated Logo -->
-                <div class="animate-float">
-                    <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-6">
-                        <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#gradient)" />
-                        <path d="M18 36.5l8.5 8.5L46 25.5" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-                        <defs>
-                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:hsl(var(--primary));stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:hsl(var(--primary-glow));stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
+            <!-- Rating Badge -->
+            <div class="hero-badge">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                4.6 امتیاز | 25,000+ نظر
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="hero-title">
+                اپلیکیشن
+                <span class="gradient-text"> همه‌چیز </span>
+                برای کار
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="hero-subtitle">
+                یک اپلیکیشن برای هم‌ترازی، همکاری و انجام کار. طراحی شده تا بهره‌وری تیم را بالا ببرد و هر هفته یک روز زمان ذخیره کند.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-actions">
+                <a href="https://dev.planooo.com/signup" class="btn btn-primary btn-lg">
+                    شروع رایگان
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 0.5rem;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                     </svg>
+                </a>
+                <button class="btn btn-glass btn-lg">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    تماشای دمو
+                </button>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="hero-trust">
+                <div class="trust-item">
+                    <div class="trust-dot"></div>
+                    <span>رایگان برای همیشه، بدون کارت</span>
                 </div>
-                
-                <h1 class="hero-title animate-slide-in-up animate-delay-200">
-                    <span class="gradient-text">بلاگ</span> پلنو
-                </h1>
-                <p class="hero-description animate-slide-in-up animate-delay-300">
-                    از آخرین مقالات، اخبار و نکات مفید در زمینه مدیریت پروژه و بهره‌وری مطلع شوید
-                </p>
-                
-                <!-- Enhanced Search Box with Animation -->
-                <div class="max-w-2xl mx-auto animate-scale-in animate-delay-400">
-                    <div class="relative group">
-                        <input 
-                            type="text" 
-                            placeholder="جستجو در مقالات..." 
-                            class="w-full px-6 py-4 pl-12 bg-white/90 backdrop-blur-sm border border-border rounded-2xl shadow-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg transition-all duration-300 group-hover:shadow-xl"
-                        >
-                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-muted-foreground transition-colors group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                </div>
-                
-                <!-- Quick Action Buttons -->
-                <div class="flex flex-wrap justify-center gap-4 animate-slide-in-up animate-delay-500">
-                    <a href="#dashboard" class="btn btn-hero">
-                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                        </svg>
-                        مشاهده داشبورد
-                    </a>
-                    <a href="#articles" class="btn btn-glass">
-                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                        </svg>
-                        مقالات جدید
-                    </a>
+                <div class="trust-item">
+                    <div class="trust-dot"></div>
+                    <span>راه‌اندازی در چند ثانیه</span>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section style="padding: 5rem 0; background: linear-gradient(135deg, hsl(var(--primary-soft) / 0.2), hsl(var(--background)), hsl(var(--primary-soft) / 0.1));">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 1rem;">
+                اعداد و آمار
+                <span class="gradient-text"> پلنو</span>
+            </h2>
+            <p style="font-size: 1.125rem; color: hsl(var(--muted-foreground)); max-width: 700px; margin: 0 auto;">
+                نتایج واقعی که تیم‌ها با استفاده از پلنو به دست آوردن
+            </p>
         </div>
         
-        <!-- Animated Background Elements -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="absolute top-20 left-10 w-20 h-20 bg-primary/10 rounded-full animate-float"></div>
-            <div class="absolute top-40 right-20 w-16 h-16 bg-primary/5 rounded-full animate-float animate-delay-200"></div>
-            <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-primary/15 rounded-full animate-float animate-delay-400"></div>
-        </div>
-    </section>
-
-    <!-- Project Management Dashboard -->
-    <section id="dashboard" class="py-16 bg-background">
-        <div class="container">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold mb-4">داشبورد مدیریت پروژه</h2>
-                <p class="text-muted-foreground text-lg">آمار و اطلاعات کلیدی در یک نگاه</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;">
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <span style="font-size: 2rem;">👥</span>
+                </div>
+                <div style="font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">100,000+</div>
+                <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">کاربر فعال</div>
+                <div style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">تیم‌هایی که از پلنو استفاده می‌کنند</div>
             </div>
             
-            <!-- Metrics Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                <div class="metric-card">
-                    <div class="metric-value"><?php echo wp_count_posts()->publish; ?></div>
-                    <div class="metric-label">مقالات منتشر شده</div>
-                    <div class="mt-2">
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="85"></div>
-                        </div>
-                    </div>
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <span style="font-size: 2rem;">📈</span>
                 </div>
-                
-                <div class="metric-card">
-                    <div class="metric-value"><?php echo count(get_categories()); ?></div>
-                    <div class="metric-label">دسته‌بندی‌ها</div>
-                    <div class="mt-2">
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="92"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-value"><?php echo wp_count_posts()->publish * 150; ?></div>
-                    <div class="metric-label">بازدید کل</div>
-                    <div class="mt-2">
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="78"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-value">98%</div>
-                    <div class="metric-label">رضایت کاربران</div>
-                    <div class="mt-2">
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="98"></div>
-                        </div>
-                    </div>
-                </div>
+                <div style="font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">40%</div>
+                <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">افزایش بهره‌وری</div>
+                <div style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">بهبود عملکرد تیم‌ها</div>
             </div>
             
-            <!-- Project Status Overview -->
-            <div class="project-dashboard mb-12">
-                <h3 class="text-2xl font-bold mb-6">وضعیت پروژه‌ها</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="project-card">
-                        <div class="flex items-center justify-between mb-4">
-                            <h4 class="text-lg font-semibold">مقالات در حال نگارش</h4>
-                            <span class="project-status pending">
-                                <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
-                                در حال انجام
-                            </span>
-                        </div>
-                        <p class="text-muted-foreground mb-4">۵ مقاله در حال نگارش و ویرایش</p>
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="65"></div>
-                        </div>
-                        <div class="flex justify-between text-sm text-muted-foreground mt-2">
-                            <span>۶۵% تکمیل شده</span>
-                            <span>مهلت: ۱۵ روز</span>
-                        </div>
-                    </div>
-                    
-                    <div class="project-card">
-                        <div class="flex items-center justify-between mb-4">
-                            <h4 class="text-lg font-semibold">قالب‌های جدید</h4>
-                            <span class="project-status active">
-                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                فعال
-                            </span>
-                        </div>
-                        <p class="text-muted-foreground mb-4">۳ قالب جدید در حال توسعه</p>
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="40"></div>
-                        </div>
-                        <div class="flex justify-between text-sm text-muted-foreground mt-2">
-                            <span>۴۰% تکمیل شده</span>
-                            <span>مهلت: ۳۰ روز</span>
-                        </div>
-                    </div>
-                    
-                    <div class="project-card">
-                        <div class="flex items-center justify-between mb-4">
-                            <h4 class="text-lg font-semibold">بهینه‌سازی SEO</h4>
-                            <span class="project-status completed">
-                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-                                تکمیل شده
-                            </span>
-                        </div>
-                        <p class="text-muted-foreground mb-4">بهینه‌سازی کامل انجام شده</p>
-                        <div class="project-progress">
-                            <div class="project-progress-bar" data-progress="100"></div>
-                        </div>
-                        <div class="flex justify-between text-sm text-muted-foreground mt-2">
-                            <span>۱۰۰% تکمیل شده</span>
-                            <span>تکمیل شده</span>
-                        </div>
-                    </div>
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <span style="font-size: 2rem;">⏰</span>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trending Searches -->
-    <section class="py-12 bg-secondary">
-        <div class="container">
-            <h2 class="text-2xl font-bold mb-6 text-center">جستجوهای پرطرفدار</h2>
-            <div class="flex flex-wrap justify-center gap-3">
-                <span class="px-4 py-2 bg-primary-soft text-primary rounded-full text-sm font-medium cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors hover:scale-105">
-                    مدیریت پروژه
-                </span>
-                <span class="px-4 py-2 bg-primary-soft text-primary rounded-full text-sm font-medium cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors hover:scale-105">
-                    بهره‌وری تیمی
-                </span>
-                <span class="px-4 py-2 bg-primary-soft text-primary rounded-full text-sm font-medium cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors hover:scale-105">
-                    ابزارهای همکاری
-                </span>
-                <span class="px-4 py-2 bg-primary-soft text-primary rounded-full text-sm font-medium cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors hover:scale-105">
-                    مدیریت زمان
-                </span>
-                <span class="px-4 py-2 bg-primary-soft text-primary rounded-full text-sm font-medium cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors hover:scale-105">
-                    هوش مصنوعی
-                </span>
-                <span class="px-4 py-2 bg-primary-soft text-primary rounded-full text-sm font-medium cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors hover:scale-105">
-                    اتوماسیون
-                </span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Kanban Style Categories -->
-    <section class="py-16">
-        <div class="container">
-            <h2 class="text-3xl font-bold mb-12 text-center">دسته‌بندی مقالات</h2>
-            
-            <!-- Kanban Board -->
-            <div class="kanban-board">
-                <div class="kanban-column">
-                    <div class="kanban-header">
-                        <h3 class="kanban-title">مقالات جدید</h3>
-                        <span class="kanban-count"><?php echo wp_count_posts()->publish; ?></span>
-                    </div>
-                    <?php
-                    $recent_posts = new WP_Query([
-                        'posts_per_page' => 4,
-                        'post_status' => 'publish',
-                        'orderby' => 'date',
-                        'order' => 'DESC'
-                    ]);
-                    
-                    if ($recent_posts->have_posts()) :
-                        while ($recent_posts->have_posts()) : $recent_posts->the_post();
-                    ?>
-                    <div class="kanban-item" id="post-<?php the_ID(); ?>">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="priority-badge high">جدید</span>
-                            <span class="text-xs text-muted-foreground"><?php echo get_the_date('j M'); ?></span>
-                        </div>
-                        <h4 class="font-semibold text-sm mb-2 line-clamp-2">
-                            <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors">
-                                <?php the_title(); ?>
-                            </a>
-                        </h4>
-                        <p class="text-xs text-muted-foreground line-clamp-2">
-                            <?php echo wp_trim_words(get_the_excerpt(), 15); ?>
-                        </p>
-                        <div class="flex items-center justify-between mt-3">
-                            <div class="flex items-center space-x-2 space-x-reverse">
-                                <div class="team-avatar bg-primary text-white text-xs flex items-center justify-center">
-                                    <?php echo substr(get_the_author(), 0, 1); ?>
-                                </div>
-                                <span class="text-xs text-muted-foreground"><?php the_author(); ?></span>
-                            </div>
-                            <div class="flex items-center text-xs text-muted-foreground">
-                                <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                </svg>
-                                <?php echo rand(50, 500); ?>
-                            </div>
-                        </div>
-                    </div>
-                    <?php 
-                        endwhile;
-                        wp_reset_postdata();
-                    endif;
-                    ?>
-                </div>
-                
-                <div class="kanban-column">
-                    <div class="kanban-header">
-                        <h3 class="kanban-title">محبوب‌ترین</h3>
-                        <span class="kanban-count"><?php echo wp_count_posts()->publish; ?></span>
-                    </div>
-                    <?php
-                    $popular_posts = new WP_Query([
-                        'posts_per_page' => 4,
-                        'post_status' => 'publish',
-                        'meta_key' => 'post_views_count',
-                        'orderby' => 'meta_value_num',
-                        'order' => 'DESC'
-                    ]);
-                    
-                    if ($popular_posts->have_posts()) :
-                        while ($popular_posts->have_posts()) : $popular_posts->the_post();
-                    ?>
-                    <div class="kanban-item" id="popular-<?php the_ID(); ?>">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="priority-badge medium">محبوب</span>
-                            <span class="text-xs text-muted-foreground"><?php echo get_the_date('j M'); ?></span>
-                        </div>
-                        <h4 class="font-semibold text-sm mb-2 line-clamp-2">
-                            <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors">
-                                <?php the_title(); ?>
-                            </a>
-                        </h4>
-                        <p class="text-xs text-muted-foreground line-clamp-2">
-                            <?php echo wp_trim_words(get_the_excerpt(), 15); ?>
-                        </p>
-                        <div class="flex items-center justify-between mt-3">
-                            <div class="flex items-center space-x-2 space-x-reverse">
-                                <div class="team-avatar bg-green-500 text-white text-xs flex items-center justify-center">
-                                    <?php echo substr(get_the_author(), 0, 1); ?>
-                                </div>
-                                <span class="text-xs text-muted-foreground"><?php the_author(); ?></span>
-                            </div>
-                            <div class="flex items-center text-xs text-muted-foreground">
-                                <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                                </svg>
-                                <?php echo rand(100, 1000); ?>
-                            </div>
-                        </div>
-                    </div>
-                    <?php 
-                        endwhile;
-                        wp_reset_postdata();
-                    endif;
-                    ?>
-                </div>
-                
-                <div class="kanban-column">
-                    <div class="kanban-header">
-                        <h3 class="kanban-title">در حال بررسی</h3>
-                        <span class="kanban-count"><?php echo wp_count_posts()->draft; ?></span>
-                    </div>
-                    <?php
-                    $draft_posts = new WP_Query([
-                        'posts_per_page' => 4,
-                        'post_status' => 'draft',
-                        'orderby' => 'date',
-                        'order' => 'DESC'
-                    ]);
-                    
-                    if ($draft_posts->have_posts()) :
-                        while ($draft_posts->have_posts()) : $draft_posts->the_post();
-                    ?>
-                    <div class="kanban-item" id="draft-<?php the_ID(); ?>">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="priority-badge low">پیش‌نویس</span>
-                            <span class="text-xs text-muted-foreground"><?php echo get_the_date('j M'); ?></span>
-                        </div>
-                        <h4 class="font-semibold text-sm mb-2 line-clamp-2">
-                            <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors">
-                                <?php the_title(); ?>
-                            </a>
-                        </h4>
-                        <p class="text-xs text-muted-foreground line-clamp-2">
-                            <?php echo wp_trim_words(get_the_excerpt(), 15); ?>
-                        </p>
-                        <div class="flex items-center justify-between mt-3">
-                            <div class="flex items-center space-x-2 space-x-reverse">
-                                <div class="team-avatar bg-yellow-500 text-white text-xs flex items-center justify-center">
-                                    <?php echo substr(get_the_author(), 0, 1); ?>
-                                </div>
-                                <span class="text-xs text-muted-foreground"><?php the_author(); ?></span>
-                            </div>
-                            <div class="deadline-indicator warning">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                در انتظار
-                            </div>
-                        </div>
-                    </div>
-                    <?php 
-                        endwhile;
-                        wp_reset_postdata();
-                    else:
-                    ?>
-                    <div class="kanban-item">
-                        <div class="text-center py-8">
-                            <svg class="w-12 h-12 text-muted-foreground mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                            <p class="text-sm text-muted-foreground">هیچ پیش‌نویسی وجود ندارد</p>
-                        </div>
-                    </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Timeline View for Latest Blog Posts -->
-    <section id="articles" class="py-16 bg-background">
-        <div class="container">
-            <div class="flex justify-between items-center mb-12">
-                <h2 class="text-3xl font-bold">آخرین مقالات</h2>
-                <a href="/blog" class="btn btn-glass">مشاهده همه</a>
+                <div style="font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">2.5</div>
+                <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">ساعت صرفه‌جویی</div>
+                <div style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">زمان ذخیره شده در هر روز</div>
             </div>
             
-            <!-- Timeline Layout -->
-            <div class="timeline">
-                <?php 
-                $latest_posts = new WP_Query([
-                    'posts_per_page' => 6,
-                    'post_status' => 'publish',
-                    'orderby' => 'date',
-                    'order' => 'DESC'
-                ]);
-                
-                if ($latest_posts->have_posts()) :
-                    $post_count = 0;
-                    while ($latest_posts->have_posts()) : $latest_posts->the_post(); 
-                        $post_count++;
-                        $is_even = $post_count % 2 === 0;
-                ?>
-                    <div class="timeline-item <?php echo $is_even ? 'timeline-item-right' : 'timeline-item-left'; ?>">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="flex items-center space-x-2 space-x-reverse">
-                                    <div class="team-avatar bg-primary text-white text-sm flex items-center justify-center">
-                                        <?php echo substr(get_the_author(), 0, 1); ?>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium"><?php the_author(); ?></p>
-                                        <p class="text-xs text-muted-foreground"><?php echo get_the_date('j F Y'); ?></p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-2 space-x-reverse">
-                                    <?php
-                                    $categories = get_the_category();
-                                    if ($categories) {
-                                        $category = $categories[0];
-                                    ?>
-                                    <span class="priority-badge medium"><?php echo esc_html($category->name); ?></span>
-                                    <?php } ?>
-                                    <div class="flex items-center text-xs text-muted-foreground">
-                                        <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                        </svg>
-                                        <?php echo rand(100, 999); ?>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <h3 class="text-xl font-semibold mb-3">
-                                <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors">
-                                    <?php the_title(); ?>
-                                </a>
-                            </h3>
-                            
-                            <p class="text-muted-foreground mb-4 line-clamp-3">
-                                <?php echo wp_trim_words(get_the_excerpt(), 25); ?>
-                            </p>
-                            
-                            <div class="flex items-center justify-between">
-                                <a href="<?php the_permalink(); ?>" class="btn btn-hero">
-                                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                    </svg>
-                                    مطالعه مقاله
-                                </a>
-                                
-                                <div class="flex items-center space-x-4 space-x-reverse text-sm text-muted-foreground">
-                                    <div class="flex items-center">
-                                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                        </svg>
-                                        <?php echo planooo_calculate_read_time(get_the_content()); ?>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                                        </svg>
-                                        <?php echo rand(10, 99); ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                <?php 
-                    endwhile;
-                    wp_reset_postdata();
-                else : ?>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content text-center py-12">
-                            <svg class="w-16 h-16 text-muted-foreground mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                            <h3 class="text-xl font-semibold mb-4">هنوز مقاله‌ای منتشر نشده</h3>
-                            <p class="text-muted-foreground">به زودی مقالات جدیدی اضافه خواهند شد.</p>
-                        </div>
-                    </div>
-                <?php endif; ?>
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <span style="font-size: 2rem;">🏆</span>
+                </div>
+                <div style="font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">99.9%</div>
+                <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">رضایت مشتری</div>
+                <div style="font-size: 0.875rem; color: hsl(var(--muted-foreground));">امتیاز رضایت کاربران</div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Enhanced Newsletter Section -->
-    <section class="py-16 bg-gradient-to-br from-primary/5 via-primary-soft to-primary/10 relative overflow-hidden">
-        <div class="container text-center relative z-10">
-            <div class="max-w-3xl mx-auto">
-                <h2 class="text-3xl font-bold mb-4 animate-fade-in">از آخرین مقالات مطلع شوید</h2>
-                <p class="text-muted-foreground text-lg mb-8 animate-fade-in animate-delay-200">
-                    در خبرنامه ما عضو شوید و مقالات جدید را در ایمیل خود دریافت کنید
-                </p>
-                
-                <div class="max-w-md mx-auto animate-scale-in animate-delay-300">
-                    <div class="relative group">
-                        <input 
-                            type="email" 
-                            placeholder="ایمیل خود را وارد کنید" 
-                            class="w-full px-6 py-4 pl-12 bg-white/90 backdrop-blur-sm border border-border rounded-2xl shadow-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg transition-all duration-300 group-hover:shadow-xl"
-                        >
-                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-muted-foreground transition-colors group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <button class="btn btn-hero mt-4 w-full animate-bounce animate-delay-400">
-                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                        </svg>
-                        عضویت در خبرنامه
-                    </button>
+<!-- Features Section -->
+<section style="padding: 6rem 0;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;">
+                ویژگی‌های
+                <span class="gradient-text"> قدرتمند</span>
+            </h2>
+            <p style="font-size: 1.125rem; color: hsl(var(--muted-foreground)); max-width: 800px; margin: 0 auto;">
+                همه چیزی که برای بهتر کردن کار تیمتون نیاز دارید، توی یک اپلیکیشن زیبا و کاربردی
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <?php
+            $features = array(
+                array('icon' => '📅', 'title' => 'مدیریت زمان هوشمند', 'description' => 'برنامه‌ریزی و ردیابی زمان با هوش مصنوعی'),
+                array('icon' => '💬', 'title' => 'ارتباطات یکپارچه', 'description' => 'چت، ویدیو کال و اشتراک‌گذاری فایل در یک مکان'),
+                array('icon' => '📄', 'title' => 'مدیریت اسناد', 'description' => 'ذخیره، سازماندهی و همکاری روی اسناد'),
+                array('icon' => '👥', 'title' => 'همکاری تیمی', 'description' => 'ابزارهای قدرتمند برای کار گروهی موثر'),
+                array('icon' => '📊', 'title' => 'آنالیز و گزارش', 'description' => 'نمودارها و گزارش‌های تفصیلی از عملکرد'),
+                array('icon' => '⚡', 'title' => 'اتوماسیون', 'description' => 'خودکارسازی فرآیندهای تکراری')
+            );
+            
+            foreach ($features as $feature):
+            ?>
+            <div class="card" style="padding: 2rem; text-align: center;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 4px 6px -1px hsl(var(--primary) / 0.3);">
+                    <span style="font-size: 2rem;"><?php echo $feature['icon']; ?></span>
                 </div>
-                
-                <div class="mt-8 flex justify-center items-center space-x-6 space-x-reverse text-sm text-muted-foreground animate-fade-in animate-delay-500">
-                    <div class="flex items-center">
-                        <svg class="w-4 h-4 ml-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        بدون اسپم
-                    </div>
-                    <div class="flex items-center">
-                        <svg class="w-4 h-4 ml-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        لغو عضویت آسان
-                    </div>
-                    <div class="flex items-center">
-                        <svg class="w-4 h-4 ml-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        هفتگی
-                    </div>
-                </div>
+                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;"><?php echo $feature['title']; ?></h3>
+                <p style="color: hsl(var(--muted-foreground)); line-height: 1.7;"><?php echo $feature['description']; ?></p>
             </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section style="padding: 6rem 0; background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--primary-soft) / 0.05), hsl(var(--background)));">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 1rem;">
+                پلنو چگونه
+                <span class="gradient-text"> کار می‌کند؟</span>
+            </h2>
+            <p style="font-size: 1.125rem; color: hsl(var(--muted-foreground)); max-width: 700px; margin: 0 auto;">
+                در سه مرحله ساده، تیمتون رو به پلنو منتقل کنید و بهره‌وریتون رو افزایش بدید
+            </p>
         </div>
         
-        <!-- Animated Background Elements -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="absolute top-10 right-10 w-32 h-32 bg-primary/5 rounded-full animate-float"></div>
-            <div class="absolute bottom-10 left-10 w-24 h-24 bg-primary/10 rounded-full animate-float animate-delay-300"></div>
-            <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-primary/5 rounded-full animate-float animate-delay-600"></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+            <?php
+            $steps = array(
+                array(
+                    'icon' => '👥',
+                    'title' => 'تیمتون رو بسازید',
+                    'description' => 'اعضای تیمتون رو اضافه کنید و نقش‌های مختلف رو تعریف کنید',
+                    'details' => array('دعوت اعضای تیم', 'تعریف نقش‌ها و دسترسی‌ها', 'تنظیم فضای کاری')
+                ),
+                array(
+                    'icon' => '📅',
+                    'title' => 'پروژه‌هاتون رو برنامه‌ریزی کنید',
+                    'description' => 'وظایف و پروژه‌هاتون رو ایجاد کنید و زمان‌بندی کنید',
+                    'details' => array('ایجاد پروژه‌های جدید', 'تعریف وظایف و مهلت‌ها', 'تخصیص مسئولیت‌ها')
+                ),
+                array(
+                    'icon' => '📊',
+                    'title' => 'پیشرفتتون رو ردیابی کنید',
+                    'description' => 'با ابزارهای تحلیلی پیشرفت تیمتون رو نظارت کنید',
+                    'details' => array('نمودارهای پیشرفت', 'گزارش‌های عملکرد', 'تحلیل بهره‌وری')
+                )
+            );
+            
+            foreach ($steps as $index => $step):
+            ?>
+            <div style="text-align: center; position: relative;">
+                <div style="position: relative; margin-bottom: 2rem;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 15px -3px hsl(var(--primary) / 0.4);">
+                        <span style="font-size: 2.5rem;"><?php echo $step['icon']; ?></span>
+                    </div>
+                    <div style="position: absolute; top: -8px; right: -8px; width: 32px; height: 32px; background: hsl(var(--background)); border: 2px solid hsl(var(--primary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: hsl(var(--primary)); font-weight: 700; font-size: 0.875rem;">
+                        <?php echo $index + 1; ?>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;"><?php echo $step['title']; ?></h3>
+                <p style="color: hsl(var(--muted-foreground)); margin-bottom: 1.5rem; line-height: 1.7;">
+                    <?php echo $step['description']; ?>
+                </p>
+                
+                <ul style="list-style: none; padding: 0; margin: 0; text-align: right;">
+                    <?php foreach ($step['details'] as $detail): ?>
+                    <li style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="color: rgb(16, 185, 129); flex-shrink: 0;">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span style="color: hsl(var(--muted-foreground));"><?php echo $detail; ?></span>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+            <?php endforeach; ?>
         </div>
-    </section>
-</main>
+        
+        <div style="text-align: center; margin-top: 4rem;">
+            <div style="display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 2rem; border-radius: 2rem; background: linear-gradient(90deg, hsl(var(--primary) / 0.1), hsl(var(--primary-glow) / 0.1)); border: 1px solid hsl(var(--primary) / 0.2);">
+                <div style="width: 12px; height: 12px; background: rgb(16, 185, 129); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                <span style="font-weight: 600;">راه‌اندازی در کمتر از ۵ دقیقه</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Integrations Section -->
+<section style="padding: 6rem 0; background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--primary-soft) / 0.05), hsl(var(--background)));">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 1rem;">
+                یکپارچه‌سازی با
+                <span class="gradient-text"> ابزارهای محبوب</span>
+            </h2>
+            <p style="font-size: 1.125rem; color: hsl(var(--muted-foreground)); max-width: 700px; margin: 0 auto;">
+                پلنو با ابزارهایی که هر روز استفاده می‌کنید یکپارچه می‌شه
+            </p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <?php
+            $integrations = array(
+                array('icon' => '🐙', 'name' => 'GitHub', 'description' => 'اتصال با مخازن کد'),
+                array('icon' => '💬', 'name' => 'Slack', 'description' => 'همگام‌سازی تیمی'),
+                array('icon' => '🌐', 'name' => 'Google Workspace', 'description' => 'Gmail و Drive'),
+                array('icon' => '🪟', 'name' => 'Microsoft 365', 'description' => 'Office و Teams'),
+                array('icon' => '🎨', 'name' => 'Figma', 'description' => 'پروژه‌های طراحی'),
+                array('icon' => '⚡', 'name' => 'Zapier', 'description' => 'اتوماسیون'),
+                array('icon' => '📧', 'name' => 'ایمیل', 'description' => 'اعلان‌های خودکار'),
+                array('icon' => '🗄️', 'name' => 'API', 'description' => 'اتصال سفارشی')
+            );
+            
+            foreach ($integrations as $integration):
+            ?>
+            <div class="card" style="padding: 1.5rem; text-align: center;">
+                <div style="width: 64px; height: 64px; background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--primary-glow) / 0.1)); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                    <span style="font-size: 2rem;"><?php echo $integration['icon']; ?></span>
+                </div>
+                <h3 style="font-weight: 600; margin-bottom: 0.5rem;"><?php echo $integration['name']; ?></h3>
+                <p style="font-size: 0.875rem; color: hsl(var(--muted-foreground));"><?php echo $integration['description']; ?></p>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <div style="display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 2rem; border-radius: 2rem; background: linear-gradient(90deg, hsl(var(--primary) / 0.1), hsl(var(--primary-glow) / 0.1)); border: 1px solid hsl(var(--primary) / 0.2);">
+                <div style="width: 12px; height: 12px; background: rgb(59, 130, 246); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                <span style="font-weight: 600;">+۵۰ یکپارچه‌سازی دیگر در راه است</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section style="padding: 6rem 0; background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--primary-soft) / 0.05), hsl(var(--background)));">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 1rem;">
+                نظرات
+                <span class="gradient-text"> مشتریان</span>
+            </h2>
+            <p style="font-size: 1.125rem; color: hsl(var(--muted-foreground)); max-width: 700px; margin: 0 auto;">
+                ببینید مشتریان ما چی می‌گن درباره تجربه استفاده از پلنو
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <?php
+            $testimonials = array(
+                array('name' => 'احمد محمدی', 'role' => 'مدیر پروژه، شرکت فناوری', 'content' => 'پلنو زندگی کاری ما را متحول کرده. حالا می‌تونیم پروژه‌هامون رو خیلی بهتر مدیریت کنیم', 'avatar' => '👨‍💼'),
+                array('name' => 'فاطمه احمدی', 'role' => 'طراح UX، استودیو خلاق', 'content' => 'ابزارهای همکاری پلنو فوق‌العاده‌ست. می‌تونیم روی پروژه‌ها real-time کار کنیم', 'avatar' => '👩‍🎨'),
+                array('name' => 'علی رضایی', 'role' => 'توسعه‌دهنده، استارتاپ', 'content' => 'از وقتی پلنو رو استفاده می‌کنیم، بهره‌وری تیم‌مون ۳۰٪ افزایش پیدا کرده', 'avatar' => '👨‍💻'),
+                array('name' => 'مریم کریمی', 'role' => 'مدیر بازاریابی', 'content' => 'رابط کاربری پلنو خیلی ساده و کاربردی هست. تیم خیلی سریع یاد گرفت', 'avatar' => '👩‍💼'),
+                array('name' => 'حسن نوری', 'role' => 'مدیرعامل', 'content' => 'پلنو به ما کمک کرده تا پروژه‌ها رو همیشه در موعد تحویل بدیم', 'avatar' => '👨‍💼'),
+                array('name' => 'زهرا صادقی', 'role' => 'مدیر تیم', 'content' => 'امکانات گزارش‌گیری پلنو خیلی مفیده. عملکرد تیم رو راحت بررسی می‌کنیم', 'avatar' => '👩‍💼')
+            );
+            
+            foreach ($testimonials as $testimonial):
+            ?>
+            <div class="card" style="padding: 2rem; position: relative;">
+                <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="position: absolute; top: 1.5rem; left: 1.5rem; color: hsl(var(--primary) / 0.2);">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                </svg>
+                
+                <div style="margin-bottom: 1rem;">
+                    <span style="color: #f59e0b; font-size: 1.25rem;">★★★★★</span>
+                </div>
+                
+                <p style="font-style: italic; color: hsl(var(--muted-foreground)); margin-bottom: 1.5rem; line-height: 1.7;">
+                    "<?php echo $testimonial['content']; ?>"
+                </p>
+                
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 48px; height: 48px; background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow))); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <?php echo $testimonial['avatar']; ?>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;"><?php echo $testimonial['name']; ?></div>
+                        <div style="font-size: 0.875rem; color: hsl(var(--muted-foreground));"><?php echo $testimonial['role']; ?></div>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 9999px; background: hsl(var(--primary-soft)); color: hsl(var(--primary)); font-weight: 600;">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>امتیاز کلی: 4.9 از 5</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Logos Strip -->
+<section style="padding: 4rem 0; background: hsl(var(--muted));">
+    <div class="container">
+        <p style="text-align: center; color: hsl(var(--muted-foreground)); font-size: 0.875rem; margin-bottom: 2rem;">مورد اعتماد شرکت‌های پیشرو</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; align-items: center;">
+            <div style="height: 2rem; background: hsl(var(--muted-foreground) / 0.2); border-radius: var(--radius);"></div>
+            <div style="height: 2rem; background: hsl(var(--muted-foreground) / 0.2); border-radius: var(--radius);"></div>
+            <div style="height: 2rem; background: hsl(var(--muted-foreground) / 0.2); border-radius: var(--radius);"></div>
+            <div style="height: 2rem; background: hsl(var(--muted-foreground) / 0.2); border-radius: var(--radius);"></div>
+            <div style="height: 2rem; background: hsl(var(--muted-foreground) / 0.2); border-radius: var(--radius);"></div>
+            <div style="height: 2rem; background: hsl(var(--muted-foreground) / 0.2); border-radius: var(--radius);"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2 class="cta-title">آماده برای شروع یک تجربه جدید؟</h2>
+        <p class="cta-subtitle">به بیش از ۱۰۰,۰۰۰ تیم بپیوندید که با Planooo بهره‌وری خود را افزایش داده‌اند</p>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; align-items: center; margin-bottom: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+            <a href="https://dev.planooo.com/signup" class="btn btn-glass btn-lg" style="background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.3); color: white;">
+                شروع رایگان
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 0.5rem;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </a>
+            <a href="<?php echo esc_url(home_url('/contact-sales')); ?>" class="btn" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: white; padding: 1.5rem 2rem; font-size: 1.125rem; text-decoration: none; border-radius: var(--radius); display: inline-block;">
+                تماس با فروش
+            </a>
+        </div>
+
+        <div style="display: flex; gap: 2rem; justify-content: center; align-items: center; font-size: 0.875rem; opacity: 0.9; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>۳۰ روز رایگان</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>بدون نیاز به کارت اعتباری</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>لغو در هر زمان</span>
+            </div>
+        </div>
+    </div>
+</section>
 
 <?php get_footer(); ?>

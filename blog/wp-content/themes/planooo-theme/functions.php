@@ -1,339 +1,450 @@
 <?php
 /**
- * Planooo Theme functions and definitions - EXACT React app styling
+ * Planooo Project Management Theme Functions
  */
 
-if (!defined('_S_VERSION')) {
-    define('_S_VERSION', '1.0.0');
-}
-
-/**
- * Sets up theme defaults and registers support for various WordPress features.
- */
-function planooo_setup() {
-    add_theme_support('automatic-feed-links');
+// Theme Setup
+function planooo_theme_setup() {
+    // Add theme support
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
-    add_theme_support('responsive-embeds');
-    add_theme_support('custom-logo', [
-        'height'      => 250,
-        'width'       => 250,
-        'flex-width'  => true,
-        'flex-height' => true,
-    ]);
-    add_theme_support('align-wide');
-    add_theme_support('custom-background', [
-        'default-color' => 'ffffff',
-        'default-image' => '',
-    ]);
-    add_theme_support('custom-header', [
-        'default-image'      => '',
-        'default-text-color' => '000000',
-        'width'              => 1000,
-        'height'             => 250,
-        'flex-width'         => true,
-        'flex-height'        => true,
-    ]);
-    add_theme_support('html5', [
+    add_theme_support('html5', array(
         'search-form',
         'comment-form',
         'comment-list',
         'gallery',
         'caption',
-        'style',
-        'script',
-    ]);
-    add_theme_support('customize-selective-refresh-widgets');
-}
-add_action('after_setup_theme', 'planooo_setup');
-
-/**
- * Enqueue scripts and styles - EXACT from React app
- */
-function planooo_scripts() {
-    wp_enqueue_style('planooo-style', get_stylesheet_uri(), [], _S_VERSION);
-    wp_enqueue_style('tailwindcss', 'https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css', [], '2.2.19');
-    wp_enqueue_script('planooo-theme', get_template_directory_uri() . '/js/theme.js', [], _S_VERSION, true);
-}
-add_action('wp_enqueue_scripts', 'planooo_scripts');
-
-/**
- * Track post views for popularity sorting
- */
-function planooo_set_post_views($post_id) {
-    $count_key = 'post_views_count';
-    $count = get_post_meta($post_id, $count_key, true);
-    if ($count == '') {
-        $count = 0;
-        delete_post_meta($post_id, $count_key);
-        add_post_meta($post_id, $count_key, '0');
-    } else {
-        $count++;
-        update_post_meta($post_id, $count_key, $count);
-    }
-}
-
-function planooo_get_post_views($post_id) {
-    $count_key = 'post_views_count';
-    $count = get_post_meta($post_id, $count_key, true);
-    if ($count == '') {
-        delete_post_meta($post_id, $count_key);
-        add_post_meta($post_id, $count_key, '0');
-        return "0";
-    }
-    return $count;
-}
-
-/**
- * Get popular categories based on post views
- */
-function planooo_get_popular_categories($limit = 10) {
-    $categories = get_categories([
-        'orderby' => 'count',
-        'order' => 'DESC',
-        'number' => $limit,
-        'hide_empty' => true
-    ]);
+    ));
     
-    // Sort by average post views
-    $category_views = [];
-    foreach ($categories as $category) {
-        $posts = get_posts([
-            'category' => $category->term_id,
-            'numberposts' => -1,
-            'post_status' => 'publish'
-        ]);
-        
-        $total_views = 0;
-        $post_count = count($posts);
-        
-        foreach ($posts as $post) {
-            $total_views += (int)planooo_get_post_views($post->ID);
-        }
-        
-        if ($post_count > 0) {
-            $avg_views = $total_views / $post_count;
-            $category_views[$category->term_id] = [
-                'category' => $category,
-                'avg_views' => $avg_views
-            ];
-        }
-    }
-    
-    // Sort by average views
-    uasort($category_views, function($a, $b) {
-        return $b['avg_views'] <=> $a['avg_views'];
-    });
-    
-    return array_slice($category_views, 0, $limit);
-}
-
-/**
- * Create sample articles on theme activation
- */
-function planooo_create_sample_articles() {
-    // Check if sample articles already exist
-    $sample_posts = get_posts([
-        'post_type' => 'post',
-        'meta_key' => '_is_sample_article',
-        'meta_value' => '1',
-        'numberposts' => 1
-    ]);
-    
-    if (!empty($sample_posts)) {
-        return; // Sample articles already exist
-    }
-    
-    $sample_articles = [
-        [
-            'title' => 'راهنمای کامل مدیریت پروژه با Planooo',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'مدیریت پروژه',
-            'views' => 1250
-        ],
-        [
-            'title' => 'بهترین شیوه‌های کار تیمی در محیط دیجیتال',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'کار تیمی',
-            'views' => 980
-        ],
-        [
-            'title' => 'نحوه استفاده از قالب‌های آماده برای افزایش بهره‌وری',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'قالب‌ها',
-            'views' => 756
-        ],
-        [
-            'title' => 'راهنمای شروع کار با داشبورد Planooo',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'آموزش',
-            'views' => 2100
-        ],
-        [
-            'title' => 'نکات کلیدی برای مدیریت زمان در پروژه‌های نرم‌افزاری',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'مدیریت زمان',
-            'views' => 890
-        ],
-        [
-            'title' => 'چگونه گزارش‌های تحلیلی دقیق تهیه کنیم',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'گزارش‌گیری',
-            'views' => 650
-        ],
-        [
-            'title' => 'راهنمای امنیت داده‌ها در پلتفرم‌های مدیریت پروژه',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'امنیت',
-            'views' => 445
-        ],
-        [
-            'title' => 'بهترین شیوه‌های ارتباط با مشتری در پروژه‌های بزرگ',
-            'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.',
-            'category' => 'ارتباط با مشتری',
-            'views' => 1120
-        ]
-    ];
-    
-    foreach ($sample_articles as $article) {
-        // Create category if it doesn't exist
-        $category_id = wp_create_category($article['category']);
-        
-        // Create post
-        $post_data = [
-            'post_title' => $article['title'],
-            'post_content' => $article['content'],
-            'post_status' => 'publish',
-            'post_author' => 1,
-            'post_category' => [$category_id],
-            'meta_input' => [
-                '_is_sample_article' => '1',
-                'post_views_count' => $article['views']
-            ]
-        ];
-        
-        $post_id = wp_insert_post($post_data);
-        
-        if ($post_id) {
-            // Set initial view count
-            update_post_meta($post_id, 'post_views_count', $article['views']);
-        }
-    }
-}
-
-// Create sample articles on theme activation
-add_action('after_switch_theme', 'planooo_create_sample_articles');
-
-/**
- * Track post views when single post is viewed
- */
-function planooo_track_post_views() {
-    if (is_single()) {
-        planooo_set_post_views(get_the_ID());
-    }
-}
-add_action('wp_head', 'planooo_track_post_views');
-
-// Custom REST API endpoint for popular posts by views
-function planooo_register_popular_posts_endpoint() {
-    register_rest_route('planooo/v1', '/popular-posts', array(
-        'methods' => 'GET',
-        'callback' => 'planooo_get_popular_posts_api',
-        'permission_callback' => '__return_true',
-        'args' => array(
-            'limit' => array(
-                'default' => 6,
-                'sanitize_callback' => 'absint',
-                'validate_callback' => function($param) {
-                    return is_numeric($param) && $param > 0 && $param <= 50;
-                }
-            ),
-            'category' => array(
-                'default' => null,
-                'sanitize_callback' => 'absint',
-                'validate_callback' => function($param) {
-                    return is_numeric($param) && $param > 0;
-                }
-            )
-        )
+    // Register navigation menus
+    register_nav_menus(array(
+        'primary' => __('منوی اصلی', 'planooo'),
+        'footer' => __('منوی فوتر', 'planooo'),
     ));
 }
-add_action('rest_api_init', 'planooo_register_popular_posts_endpoint');
+add_action('after_setup_theme', 'planooo_theme_setup');
 
-function planooo_get_popular_posts_api($request) {
-    $limit = $request->get_param('limit');
-    $category = $request->get_param('category');
+// Enqueue styles and scripts
+function planooo_enqueue_assets() {
+    // Main theme stylesheet
+    wp_enqueue_style('planooo-style', get_stylesheet_uri(), array(), '2.0.0');
+    
+    // Custom JavaScript
+    wp_enqueue_script('planooo-script', get_template_directory_uri() . '/js/theme.js', array(), '2.0.0', true);
+    
+    // Localize script for AJAX
+    wp_localize_script('planooo-script', 'planooo_ajax', array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce' => wp_create_nonce('planooo_nonce'),
+    ));
+}
+add_action('wp_enqueue_scripts', 'planooo_enqueue_assets');
+
+// Create sample projects on theme activation
+function planooo_create_sample_projects() {
+    // Check if projects already exist
+    $existing_projects = get_posts(array(
+        'post_type' => 'project',
+        'numberposts' => 1,
+    ));
+    
+    if (!empty($existing_projects)) {
+        return; // Projects already exist
+    }
+    
+    // Sample projects data
+    $projects = array(
+        array(
+            'title' => 'طراحی وب‌سایت جدید',
+            'content' => 'طراحی و توسعه وب‌سایت شرکتی با فناوری‌های مدرن و رابط کاربری زیبا',
+            'status' => 'active',
+            'progress' => 75,
+            'deadline' => '2024-03-15',
+            'team' => array('علی احمدی', 'سارا محمدی', 'محمد رضایی'),
+        ),
+        array(
+            'title' => 'اپلیکیشن موبایل',
+            'content' => 'توسعه اپلیکیشن iOS و Android برای مدیریت پروژه با قابلیت‌های پیشرفته',
+            'status' => 'pending',
+            'progress' => 30,
+            'deadline' => '2024-04-30',
+            'team' => array('رضا نوری', 'نازنین کریمی'),
+        ),
+        array(
+            'title' => 'سیستم CRM',
+            'content' => 'پیاده‌سازی سیستم مدیریت ارتباط با مشتری با قابلیت‌های تحلیلی',
+            'status' => 'completed',
+            'progress' => 100,
+            'deadline' => '2024-01-20',
+            'team' => array('فاطمه حسینی', 'حسن مرادی'),
+        ),
+    );
+    
+    foreach ($projects as $project_data) {
+        $post_id = wp_insert_post(array(
+            'post_title' => $project_data['title'],
+            'post_content' => $project_data['content'],
+            'post_status' => 'publish',
+            'post_type' => 'project',
+        ));
+        
+        if ($post_id) {
+            // Add custom fields
+            update_post_meta($post_id, 'project_status', $project_data['status']);
+            update_post_meta($post_id, 'project_progress', $project_data['progress']);
+            update_post_meta($post_id, 'project_deadline', $project_data['deadline']);
+            update_post_meta($post_id, 'project_team', $project_data['team']);
+        }
+    }
+}
+add_action('after_switch_theme', 'planooo_create_sample_projects');
+
+// Register custom post type for projects
+function planooo_register_project_post_type() {
+    $labels = array(
+        'name' => 'پروژه‌ها',
+        'singular_name' => 'پروژه',
+        'menu_name' => 'پروژه‌ها',
+        'add_new' => 'افزودن پروژه جدید',
+        'add_new_item' => 'افزودن پروژه جدید',
+        'edit_item' => 'ویرایش پروژه',
+        'new_item' => 'پروژه جدید',
+        'view_item' => 'مشاهده پروژه',
+        'search_items' => 'جستجوی پروژه‌ها',
+        'not_found' => 'پروژه‌ای یافت نشد',
+        'not_found_in_trash' => 'پروژه‌ای در سطل زباله یافت نشد',
+    );
     
     $args = array(
-        'post_type' => 'post',
+        'labels' => $labels,
+        'public' => true,
+        'publicly_queryable' => true,
+        'show_ui' => true,
+        'show_in_menu' => true,
+        'query_var' => true,
+        'rewrite' => array('slug' => 'project'),
+        'capability_type' => 'post',
+        'has_archive' => true,
+        'hierarchical' => false,
+        'menu_position' => 5,
+        'menu_icon' => 'dashicons-portfolio',
+        'supports' => array('title', 'editor', 'thumbnail', 'excerpt', 'custom-fields'),
+        'show_in_rest' => true,
+    );
+    
+    register_post_type('project', $args);
+}
+add_action('init', 'planooo_register_project_post_type');
+
+// Register custom post type for tasks
+function planooo_register_task_post_type() {
+    $labels = array(
+        'name' => 'وظایف',
+        'singular_name' => 'وظیفه',
+        'menu_name' => 'وظایف',
+        'add_new' => 'افزودن وظیفه جدید',
+        'add_new_item' => 'افزودن وظیفه جدید',
+        'edit_item' => 'ویرایش وظیفه',
+        'new_item' => 'وظیفه جدید',
+        'view_item' => 'مشاهده وظیفه',
+        'search_items' => 'جستجوی وظایف',
+        'not_found' => 'وظیفه‌ای یافت نشد',
+        'not_found_in_trash' => 'وظیفه‌ای در سطل زباله یافت نشد',
+    );
+    
+    $args = array(
+        'labels' => $labels,
+        'public' => true,
+        'publicly_queryable' => true,
+        'show_ui' => true,
+        'show_in_menu' => true,
+        'query_var' => true,
+        'rewrite' => array('slug' => 'task'),
+        'capability_type' => 'post',
+        'has_archive' => true,
+        'hierarchical' => false,
+        'menu_position' => 6,
+        'menu_icon' => 'dashicons-yes-alt',
+        'supports' => array('title', 'editor', 'thumbnail', 'excerpt', 'custom-fields'),
+        'show_in_rest' => true,
+    );
+    
+    register_post_type('task', $args);
+}
+add_action('init', 'planooo_register_task_post_type');
+
+// Add custom meta boxes for projects
+function planooo_add_project_meta_boxes() {
+    add_meta_box(
+        'project_details',
+        'جزئیات پروژه',
+        'planooo_project_meta_box_callback',
+        'project',
+        'normal',
+        'high'
+    );
+}
+add_action('add_meta_boxes', 'planooo_add_project_meta_boxes');
+
+function planooo_project_meta_box_callback($post) {
+    wp_nonce_field('planooo_project_meta_box', 'planooo_project_meta_box_nonce');
+    
+    $status = get_post_meta($post->ID, 'project_status', true);
+    $progress = get_post_meta($post->ID, 'project_progress', true);
+    $deadline = get_post_meta($post->ID, 'project_deadline', true);
+    $team = get_post_meta($post->ID, 'project_team', true);
+    
+    ?>
+    <table class="form-table">
+        <tr>
+            <th><label for="project_status">وضعیت پروژه</label></th>
+            <td>
+                <select name="project_status" id="project_status">
+                    <option value="pending" <?php selected($status, 'pending'); ?>>در انتظار</option>
+                    <option value="active" <?php selected($status, 'active'); ?>>در حال انجام</option>
+                    <option value="completed" <?php selected($status, 'completed'); ?>>تکمیل شده</option>
+                    <option value="cancelled" <?php selected($status, 'cancelled'); ?>>لغو شده</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <th><label for="project_progress">درصد پیشرفت</label></th>
+            <td>
+                <input type="number" name="project_progress" id="project_progress" value="<?php echo esc_attr($progress); ?>" min="0" max="100" />
+                <span>%</span>
+            </td>
+        </tr>
+        <tr>
+            <th><label for="project_deadline">مهلت تحویل</label></th>
+            <td>
+                <input type="date" name="project_deadline" id="project_deadline" value="<?php echo esc_attr($deadline); ?>" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="project_team">اعضای تیم</label></th>
+            <td>
+                <textarea name="project_team" id="project_team" rows="3" cols="50"><?php echo esc_textarea(implode("\n", (array)$team)); ?></textarea>
+                <p class="description">هر نام را در یک خط جداگانه وارد کنید</p>
+            </td>
+        </tr>
+    </table>
+    <?php
+}
+
+// Save project meta box data
+function planooo_save_project_meta_box($post_id) {
+    if (!isset($_POST['planooo_project_meta_box_nonce'])) {
+        return;
+    }
+    
+    if (!wp_verify_nonce($_POST['planooo_project_meta_box_nonce'], 'planooo_project_meta_box')) {
+        return;
+    }
+    
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+        return;
+    }
+    
+    if (isset($_POST['post_type']) && 'project' == $_POST['post_type']) {
+        if (!current_user_can('edit_page', $post_id)) {
+            return;
+        }
+    } else {
+        if (!current_user_can('edit_post', $post_id)) {
+            return;
+        }
+    }
+    
+    if (isset($_POST['project_status'])) {
+        update_post_meta($post_id, 'project_status', sanitize_text_field($_POST['project_status']));
+    }
+    
+    if (isset($_POST['project_progress'])) {
+        update_post_meta($post_id, 'project_progress', intval($_POST['project_progress']));
+    }
+    
+    if (isset($_POST['project_deadline'])) {
+        update_post_meta($post_id, 'project_deadline', sanitize_text_field($_POST['project_deadline']));
+    }
+    
+    if (isset($_POST['project_team'])) {
+        $team = array_filter(array_map('trim', explode("\n", $_POST['project_team'])));
+        update_post_meta($post_id, 'project_team', $team);
+    }
+}
+add_action('save_post', 'planooo_save_project_meta_box');
+
+// Custom dashboard widget
+function planooo_dashboard_widget() {
+    wp_add_dashboard_widget(
+        'planooo_dashboard_widget',
+        'وضعیت پروژه‌ها',
+        'planooo_dashboard_widget_callback'
+    );
+}
+add_action('wp_dashboard_setup', 'planooo_dashboard_widget');
+
+function planooo_dashboard_widget_callback() {
+    $projects = get_posts(array(
+        'post_type' => 'project',
+        'numberposts' => 5,
         'post_status' => 'publish',
-        'posts_per_page' => $limit,
-        'meta_key' => 'post_views_count',
-        'orderby' => 'meta_value_num',
-        'order' => 'DESC',
-        'meta_query' => array(
-            array(
-                'key' => 'post_views_count',
-                'value' => '0',
-                'compare' => '>',
-                'type' => 'NUMERIC'
-            )
+    ));
+    
+    if (empty($projects)) {
+        echo '<p>هیچ پروژه‌ای یافت نشد.</p>';
+        return;
+    }
+    
+    echo '<div class="planooo-dashboard-widget">';
+    foreach ($projects as $project) {
+        $status = get_post_meta($project->ID, 'project_status', true);
+        $progress = get_post_meta($project->ID, 'project_progress', true);
+        
+        echo '<div class="project-item" style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">';
+        echo '<h4><a href="' . get_edit_post_link($project->ID) . '">' . esc_html($project->post_title) . '</a></h4>';
+        echo '<p>وضعیت: ' . esc_html($status) . '</p>';
+        echo '<p>پیشرفت: ' . esc_html($progress) . '%</p>';
+        echo '</div>';
+    }
+    echo '</div>';
+}
+
+// AJAX handler for project updates
+function planooo_ajax_update_project() {
+    check_ajax_referer('planooo_nonce', 'nonce');
+    
+    $post_id = intval($_POST['post_id']);
+    $field = sanitize_text_field($_POST['field']);
+    $value = sanitize_text_field($_POST['value']);
+    
+    if (update_post_meta($post_id, $field, $value)) {
+        wp_send_json_success('به‌روزرسانی موفق');
+    } else {
+        wp_send_json_error('خطا در به‌روزرسانی');
+    }
+}
+add_action('wp_ajax_update_project', 'planooo_ajax_update_project');
+
+// Add custom CSS for admin
+function planooo_admin_styles() {
+    echo '<style>
+        .planooo-dashboard-widget .project-item {
+            background: #f9f9f9;
+            border-left: 4px solid #0073aa;
+        }
+        .planooo-dashboard-widget .project-item h4 {
+            margin: 0 0 5px 0;
+        }
+        .planooo-dashboard-widget .project-item p {
+            margin: 0;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>';
+}
+add_action('admin_head', 'planooo_admin_styles');
+
+// Create pages automatically on theme activation
+function planooo_create_pages() {
+    // Check if pages already exist
+    $pages_created = get_option('planooo_pages_created', false);
+    
+    if ($pages_created) {
+        return; // Pages already created
+    }
+    
+    $pages = array(
+        array(
+            'title' => 'محصول',
+            'slug' => 'product',
+            'template' => 'page-product.php',
+            'content' => ''
+        ),
+        array(
+            'title' => 'قیمت‌گذاری',
+            'slug' => 'pricing',
+            'template' => 'page-pricing.php',
+            'content' => ''
+        ),
+        array(
+            'title' => 'راه‌حل‌ها',
+            'slug' => 'solutions',
+            'template' => 'page-solutions.php',
+            'content' => ''
+        ),
+        array(
+            'title' => 'تماس با فروش',
+            'slug' => 'contact-sales',
+            'template' => 'page-contact-sales.php',
+            'content' => ''
+        ),
+        array(
+            'title' => 'یکپارچه‌سازی‌ها',
+            'slug' => 'integrations',
+            'template' => 'page.php',
+            'content' => 'صفحه یکپارچه‌سازی‌ها'
+        ),
+        array(
+            'title' => 'منابع',
+            'slug' => 'resources',
+            'template' => 'page.php',
+            'content' => 'صفحه منابع'
+        ),
+        array(
+            'title' => 'سازمانی',
+            'slug' => 'enterprise',
+            'template' => 'page.php',
+            'content' => 'صفحه سازمانی'
         )
     );
     
-    if ($category) {
-        $args['cat'] = $category;
-    }
-    
-    $query = new WP_Query($args);
-    $posts = array();
-    
-    if ($query->have_posts()) {
-        while ($query->have_posts()) {
-            $query->the_post();
-            $post_id = get_the_ID();
+    foreach ($pages as $page_data) {
+        // Check if page already exists
+        $page_exists = get_page_by_path($page_data['slug']);
+        
+        if (!$page_exists) {
+            $page_id = wp_insert_post(array(
+                'post_title' => $page_data['title'],
+                'post_name' => $page_data['slug'],
+                'post_content' => $page_data['content'],
+                'post_status' => 'publish',
+                'post_type' => 'page',
+                'post_author' => 1,
+                'comment_status' => 'closed',
+                'ping_status' => 'closed'
+            ));
             
-            $posts[] = array(
-                'id' => $post_id,
-                'title' => get_the_title(),
-                'excerpt' => get_the_excerpt(),
-                'content' => get_the_content(),
-                'author' => get_the_author(),
-                'author_id' => get_the_author_meta('ID'),
-                'date' => get_the_date('c'),
-                'formatted_date' => get_the_date('j F Y'),
-                'slug' => get_post_field('post_name', $post_id),
-                'link' => get_permalink(),
-                'views' => planooo_get_post_views($post_id),
-                'category' => get_the_category($post_id)[0]->name ?? 'عمومی',
-                'category_id' => get_the_category($post_id)[0]->term_id ?? 0,
-                'featured_image' => get_the_post_thumbnail_url($post_id, 'medium') ?: '',
-                'read_time' => planooo_calculate_read_time(get_the_content())
-            );
+            if ($page_id && !is_wp_error($page_id)) {
+                // Set page template
+                update_post_meta($page_id, '_wp_page_template', $page_data['template']);
+            }
         }
-        wp_reset_postdata();
     }
     
-    return new WP_REST_Response($posts, 200);
-}
-
-// Calculate read time for posts
-function planooo_calculate_read_time($content) {
-    $words_per_minute = 200;
-    $words = str_word_count(strip_tags($content));
-    $minutes = ceil($words / $words_per_minute);
-    return $minutes . ' دقیقه';
-}
-
-// Enable CORS for WordPress REST API
-function planooo_enable_cors() {
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, Authorization');
+    // Mark pages as created
+    update_option('planooo_pages_created', true);
     
-    if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
-        status_header(200);
-        exit();
+    // Update permalink structure
+    global $wp_rewrite;
+    $wp_rewrite->set_permalink_structure('/%postname%/');
+    flush_rewrite_rules();
+}
+add_action('after_switch_theme', 'planooo_create_pages');
+
+// Add admin notice to manually trigger page creation
+function planooo_admin_notice() {
+    $pages_created = get_option('planooo_pages_created', false);
+    
+    if (!$pages_created && isset($_GET['planooo_create_pages'])) {
+        planooo_create_pages();
+        echo '<div class="notice notice-success is-dismissible"><p>صفحات با موفقیت ایجاد شدند!</p></div>';
+    }
+    
+    if (!$pages_created && current_user_can('manage_options')) {
+        $url = add_query_arg('planooo_create_pages', '1', admin_url());
+        echo '<div class="notice notice-info"><p>برای ایجاد خودکار صفحات، <a href="' . esc_url($url) . '">اینجا کلیک کنید</a></p></div>';
     }
 }
-add_action('init', 'planooo_enable_cors');
+add_action('admin_notices', 'planooo_admin_notice');
+?>

@@ -48,7 +48,7 @@ A modern, scalable project management platform built with React, TypeScript, and
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/planooo-docker.git
+git clone https://github.com/yourusername/
 cd planooo-docker/planooo
 ```
 
