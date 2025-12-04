@@ -1,0 +1,11 @@
+{
+  "title": {
+    "message": "Planooo",
+    "description": "The title in the navbar"
+  },
+  "item.label.Sign in": {
+    "message": "ورود",
+    "description": "Navbar sign in link label"
+  }
+}
+

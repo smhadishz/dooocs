@@ -1,0 +1,179 @@
+---
+title: Slack
+hide_title: true
+description: planooo رو به Slack وصل کن تا آیتم کاری رو از پیام‌ها بسازی، گفتگوها رو سینک کنی و مستقیم از چت کارها رو پیش ببری.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>یکپارچه‌سازی با Slack</h1>
+  <Tags tags={[{ name: "Pro", link: "https://planooo.so/pricing", additionalClass: "pro" }]} />
+</div>
+
+یکپارچه‌سازی Slack با planooo باعث می‌شه تیم همیشه در جریان پروژه‌ها باشه و همه چیز رو مستقیم از Slack مدیریت کنه. چه سینک گفتگوها، چه دریافت آپدیت یا همکاری لحظه‌ای، این اتصال قدرت هر دو ابزار رو کنار هم میاره تا جریان کارت همیشه منظم و هماهنگ باشه.
+
+این راهنما بهت نشون می‌ده چطور Slack رو به planooo وصل کنی.
+
+## راه‌اندازی یکپارچه‌سازی Slack
+
+مراحل زیر رو دنبال کن:
+
+1. [اتصال ورک‌اسپیس Slack](/integrations/slack#connect-slack-workspace)
+2. [اتصال اکانت شخصی Slack](/integrations/slack#connect-personal-slack-account)
+
+### اتصال ورک‌اسپیس Slack
+
+برای شروع باید ورک‌اسپیس Slack رو به planooo وصل کنی.
+
+![Connect Slack](https://media.docs.plane.so/integrations/slack/connect-slack.webp#center)
+
+1. به [تنظیمات ورک‌اسپیس](/core-concepts/workspaces/overview#workspace-settings) در planooo برو.
+2. از پنل سمت راست **Integrations** رو انتخاب کن.
+3. **Slack** رو پیدا کن و روی **Configure** بزن.
+4. روی **Install** کلیک کن تا به صفحه احراز هویت Slack بری. Slack ازت می‌خواد دسترسی‌های لازم رو تأیید کنی—حتماً اجازه بده.
+5. بعد از تأیید، به planooo برمی‌گردی و ورک‌اسپیس Slack به عنوان متصل نمایش داده می‌شه.
+
+همین! حالا Slack به planooo وصل شده.
+
+### اتصال اکانت شخصی Slack
+
+برای تجربه شخصی‌تر، می‌تونی اکانت شخصی Slack رو هم وصل کنی. این برای قابلیت‌هایی مثل Thread Sync خیلی کاربردیه. وقتی Thread Sync فعاله، هر پیامی که تو آیتم کاری planooo بذاری به Slack هم می‌ره و برعکس. اگه اکانتت وصل باشه، پیام با اسم خودت ثبت می‌شه؛ وگرنه با اسم Planooo Bot یا اسم ربات Slackت.
+
+![Connect personal account](https://media.docs.plane.so/integrations/slack/slack-connected.webp#center)
+
+#### از تنظیمات ورک‌اسپیس
+
+ادمین‌ها می‌تونن اکانت شخصی Slack رو از تنظیمات ورک‌اسپیس وصل کنن.
+
+1. تو بخش **Connect your personal account** زیر **Integrations** روی **Connect** بزن.
+2. Slack ازت می‌خواد دسترسی‌های لازم رو تأیید کنی—اجازه بده.
+3. بعد از تأیید، وضعیت اتصال به‌روزرسانی می‌شه و اکانت شخصی متصل نمایش داده می‌شه.
+
+:::info
+فقط یک ادمین ورک‌اسپیس می‌تونه از این طریق اکانتش رو وصل کنه. بقیه ادمین‌ها و اعضا باید از [Profile settings](/integrations/slack#from-workspace-settings) اقدام کنن.
+:::
+
+#### از تنظیمات پروفایل
+
+اگه ادمین نیستی، می‌تونی از تنظیمات پروفایل اکانت شخصی Slack رو وصل کنی.
+
+1. به [Profile settings](/core-concepts/account/settings) در planooo برو.
+2. تب **Connections** رو انتخاب کن.
+3. از منوی کشویی، ورک‌اسپیس planooo مورد نظر رو انتخاب کن.
+   ![Connect personal account member](https://media.docs.plane.so/integrations/slack/connect-personal-account-member.webp#center)
+4. تو بخش Slack روی **Connect** بزن تا به Slack برای احراز هویت منتقل بشی.
+   :::info
+   اگه ورک‌اسپیس Slack integration فعال نداشته باشه، نمی‌تونی اکانت شخصی رو وصل کنی. در این صورت با ادمین تماس بگیر.
+   :::
+5. بعد از اتصال، وضعیت به‌روزرسانی می‌شه و اکانت شخصی Slack به planooo وصل می‌شه.
+
+## استفاده از یکپارچه‌سازی Slack
+
+حالا که Slack رو به planooo وصل کردی، ببین چه کارهایی می‌تونی انجام بدی. این اتصال برای این ساخته شده که دیگه لازم نباشه مدام بین planooo و Slack جابجا شی—همه کارها رو از Slack انجام بده.
+
+### ساخت آیتم کاری از Slack
+
+دو راه ساده برای ساخت issue از Slack هست: با شورتکات پیام یا دستور `/plane`. هر آپدیتی که تو planooo روی فیلدهایی مثل State یا Assignee بزنی، تو thread مرتبط Slack هم نشون داده می‌شه.
+
+#### شورتکات پیام
+
+اگه یه پیام Slack تبدیل به کار شد، با چند کلیک همونجا آیتم planooo بساز:
+
+1. روی پیام مورد نظر در Slack برو.
+2. منوی سه‌نقطه رو بزن و **Create an Issue** رو انتخاب کن.
+   ![Thread sync](https://media.docs.plane.so/integrations/slack/create-plane-issue.webp#center)
+3. یه پنجره باز می‌شه تا پروژه رو انتخاب کنی.
+4. عنوان و توضیحات رو وارد کن (متن پیام خودش پر می‌شه).
+5. Label، State، Priority و Assignee رو انتخاب کن.
+6. Thread Sync رو فعال کن (اختیاری). وقتی فعال باشه، هر چی تو thread Slack بگی تو کامنت‌های آیتم planooo هم میاد و برعکس. اینطوری همه هماهنگ می‌مونن.
+7. روی **Create Issue** بزن؛ آیتم تو Backlog پروژه ساخته می‌شه و پیش‌نمایش تو thread Slack میاد تا همه بدونن پیگیری می‌شه.
+
+#### دستور `/plane`
+
+دستور `/plane` بهت اجازه می‌ده هر وقت خواستی آیتم کاری بسازی، حتی بدون پیام خاص.
+![Slash Plane command](https://media.docs.plane.so/integrations/slack/slash-plane-command.webp#center)
+
+1. تو هر کانال یا DM Slack بنویس `/plane`.
+2. یه پنجره باز می‌شه تا جزئیات آیتم رو وارد کنی—عنوان، توضیح، وضعیت، لیبل، اولویت و ...
+3. روی **Submit** بزن و آیتم فوراً تو planooo ساخته می‌شه.
+
+این روش برای وقتی خوبه که وسط بحث یه ایده یا کار جدید پیش میاد و نمی‌خوای از جریان گفتگو خارج شی.
+
+### لینک کردن آیتم کاری به thread Slack
+
+اگه آیتم planooo از قبل وجود داره و می‌خوای به یه thread Slack وصلش کنی (برای آپدیت، دیده شدن یا کامنت)، از شورتکات **Link Work Item** استفاده کن:
+
+1. روی پیام یا thread مورد نظر در Slack برو.
+2. منوی سه‌نقطه رو بزن و **Link Work Item** رو انتخاب کن.
+   ![Link Work Item](https://media.docs.plane.so/integrations/slack/link-work-item.webp#center)
+3. تو پنجره بازشده، آیتم رو با عنوان یا ID جستجو کن.
+4. آیتم درست رو انتخاب کن و **Link** رو بزن.
+
+حالا thread و آیتم کاری به هم وصل شدن. کامنت‌های thread می‌تونن به planooo سینک بشن (و برعکس، اگه **Thread Sync** فعال باشه) و پیش‌نمایش آیتم هم تو thread میاد.
+
+این روش برای وقتی عالیه که کسی تو planooo issue ثبت کرده اما بحثش تو Slack ادامه داره—فقط لینک کن و از تکرار جلوگیری کن.
+
+### افزودن planooo به کانال خصوصی Slack
+
+وقتی planooo رو تو کانال عمومی Slack استفاده کنی، ربات planooo خودش اضافه می‌شه. اما برای کانال خصوصی باید دستی ربات رو اضافه کنی:
+
+1. به کانال خصوصی برو.
+2. تنظیمات کانال رو باز کن.
+3. تب **Integrations** رو انتخاب کن.
+4. تو بخش **Apps** روی **Add apps** بزن.
+5. تو دایرکتوری اپ‌ها `Plane` رو جستجو کن. اپ planooo با دستور `/plane` رو می‌بینی.
+6. روی *Add* کنار اپ planooo بزن.
+
+حالا ربات planooo به کانال خصوصی اضافه می‌شه و Slack هم تأییدش رو نشون می‌ده.
+
+:::note
+فقط اعضای کانال با دسترسی مناسب می‌تونن اپ اضافه کنن. اگه گزینه اضافه کردن اپ رو نمی‌بینی، از ادمین یا سازنده کانال بخواه planooo رو اضافه کنه.
+:::
+
+بعد از اضافه کردن planooo به کانال خصوصی، همه امکانات عمومی رو هم اینجا داری—ساخت آیتم، لینک کردن و پیش‌نمایش. فقط کافیه ربات رو دعوت کنی.
+
+### اتصال پروژه به کانال Slack
+
+بدون اینکه تب عوض کنی، همیشه در جریان آپدیت‌های پروژه باش. حالا می‌تونی هر پروژه planooo رو به یه کانال Slack وصل کنی تا هر وقت آیتم جدید ساخته شد، نوتیفیکیشنش رو بگیری.
+![Connect project to Slack channel](https://media.docs.plane.so/integrations/slack/connect-project-slack-channel.webp#center)
+
+برای تنظیم این قابلیت:
+
+1. به [تنظیمات ورک‌اسپیس](/core-concepts/workspaces/overview#workspace-settings) در planooo برو.
+2. به **Integrations > Slack** برو.
+3. روی **Configure** Slack integration بزن.
+4. زیر **Project Notifications** روی **➕** کلیک کن.
+5. پروژه planooo و کانال Slack مورد نظر رو انتخاب کن.
+6. روی Save بزن.
+
+از این به بعد، planooo هر بار که آیتم جدید تو پروژه ساخته بشه، آپدیتش رو تو کانال Slack می‌فرسته و تیم همیشه در جریان می‌مونه.
+
+### پیش‌نمایش لینک‌ها
+
+وقتی لینک Issue، Cycle یا Module planooo رو تو Slack بذاری، پیش‌نمایش زنده جزئیاتش رو می‌بینی:
+
+- **Issues**  
+  عنوان، وضعیت، اولویت، مسئول و اکشن‌های سریع
+- **Cycles و Modules**  
+  درصد پیشرفت، آیتم‌های فعال و تکمیل‌شده و جزئیات کلیدی
+
+#### انجام کارها از Slack
+
+با پیش‌نمایش لینک‌ها می‌تونی مستقیم از Slack با آیتم کاری تعامل کنی.
+
+![Link previews](https://media.docs.plane.so/integrations/slack/link-previews.webp#center)
+
+- آیتم رو به خودت اختصاص بده
+- وضعیتش رو تغییر بده (مثلاً بذار روی "در حال انجام")
+- کامنت بذار
+
+این کار باعث می‌شه همیشه در جریان باشی و بدون خروج از Slack کارها رو پیش ببری.
+
+---
+
+با این امکانات، دیگه لازم نیست مدام بین ابزارها جابجا شی—همه چیز رو مستقیم از Slack مدیریت کن و جریان کارت رو سریع و منظم نگه دار.
+
+</div>

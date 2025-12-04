@@ -1,0 +1,23 @@
+{
+  "version.label": {
+    "message": "نسخه فعلی",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.شروع کار": {
+    "message": "شروع کار",
+    "description": "The label for category Get started in sidebar tutorialSidebar"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "قبلی",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "بعدی",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "برچسب‌ها",
+    "description": "The title of the tag list page"
+  }
+}
+

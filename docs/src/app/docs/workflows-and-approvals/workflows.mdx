@@ -1,0 +1,78 @@
+---
+title: Workflows and Approvals
+hide_title: true
+description: Set up Workflows to control work item transitions, require approval from specific reviewers, and ensure work follows your team's established processes.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>کنترل انتقال آیتم‌های کاری</h1>
+  <Tags tags={[{ name: "Business", link: "https://planooo.so/pricing", additionalClass: "business" }]} />
+</div>
+
+Workflowها بهت کنترل کامل می‌دن که آیتم‌های کاری چطور تو فرآیند تیمت جابجا بشن. یعنی مثل یه ریل راهنما عمل می‌کنن تا کارها دقیقاً طبق مسیر توافق‌شده تیم پیش بره و افراد درست تو هر مرحله تصمیم بگیرن.
+
+یعنی می‌تونی:
+
+- مسیرهای شفاف برای حرکت آیتم‌های کاری بسازی.
+- مطمئن شی فقط اعضای مناسب انتقال‌های مهم رو انجام بدن.
+- جلوی برگشت ناگهانی آیتم‌ها به مراحل قبلی رو بگیری.
+- تعیین کنی کدوم وضعیت‌ها اجازه ساخت آیتم جدید دارن.
+
+<div style={{ position: "relative", paddingBottom: "calc(56.67989417989418% + 41px)", height: "0", width: "100%" }}>
+  <iframe
+    src="https://demo.arcade.software/F2dAIS5BLVXcbgWUCQgl?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true"
+    frameborder="0"
+    loading="lazy"
+    webkitallowfullscreen
+    mozallowfullscreen
+    allowfullscreen
+    style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", colorScheme: "light" }}
+    title="Set up your workspace"
+  ></iframe>
+</div>
+
+## راه‌اندازی Workflow
+
+راه‌اندازی Workflow فقط چند دقیقه وقت می‌گیره:
+
+1. به [تنظیمات پروژه](https://docs.plane.so/core-concepts/projects/overview#project-settings) برو و از پنل سمت راست **Workflows** رو انتخاب کن.
+
+2. همه وضعیت‌های workflow رو می‌بینی. هر وضعیت نشون‌دهنده یه مرحله از فرآیندته (مثل "Backlog"، "Todo"، "In Progress").
+
+3. برای هر وضعیت، یه سوییچ به اسم **Allow new work items** هست. این تعیین می‌کنه اعضا بتونن مستقیم تو این وضعیت آیتم جدید بسازن یا نه. برای وضعیت‌هایی که فقط باید با پیشرفت بهش برسن (مثلاً "Ready to Publish") این گزینه رو خاموش کن.
+   ![Allow new work items](https://media.docs.plane.so/workflows/allow-new-work-items.webp#center)
+
+4. زیر هر وضعیت، روی **Add permitted state change** بزن تا انتقال‌های مجاز رو تعریف کنی.
+   - با این کار یه منو باز می‌شه که می‌تونی تعیین کنی آیتم از این وضعیت به کدوم وضعیت‌ها بره. مثلاً از "Backlog" فقط به "Todo" یا "Sprint Backlog".
+     ![Add permitted state change](https://media.docs.plane.so/workflows/add-state-change.webp#center)
+
+   - روی **Add reviewers** کلیک کن تا اعضایی که اجازه این انتقال رو دارن مشخص کنی. اگه کسی رو اضافه نکنی، همه اعضا می‌تونن آیتم رو منتقل کنن.
+     ![Add reviewers](https://media.docs.plane.so/workflows/add-reviewers.webp#center)
+
+5. همه انتقال‌های مورد نیاز تیم رو اضافه کن تا workflow کامل بشه.
+
+6. وقتی همه چیز اوکی بود، بالای صفحه سوییچ **Live** رو فعال کن تا workflow اجرا بشه.
+
+7. منوی سه‌نقطه بالا سمت راست گزینه‌های بیشتری داره:
+   ![Additional options](https://media.docs.plane.so/workflows/additional-options.webp#center)
+   - **Reset workflow**  
+     همه تنظیمات سفارشی workflow رو پاک می‌کنه
+   - **View change history**  
+     لاگ تغییرات workflow رو نشون می‌ده
+
+## Workflowها چطور کار می‌کنن؟
+
+وقتی workflow فعال شد، این تغییرات رو تو آیتم‌های کاری می‌بینی:
+
+- یه آیکون خاص کنار ستون وضعیت نشون می‌ده که workflow فعاله.
+  ![Transition active icon](https://media.docs.plane.so/workflows/transition-change-icon.webp#center)
+- فقط تو وضعیت‌هایی که "Allow new work items" فعاله می‌تونی آیتم جدید بسازی.
+- اعضا فقط می‌تونن آیتم رو به وضعیت‌هایی منتقل کنن که مجاز شدن.
+- اگه کسی بخواد انتقال غیرمجاز انجام بده، پیام خطا (blocker) می‌گیره.
+  ![Transition blocker](https://media.docs.plane.so/workflows/transition-blocker.webp#center)
+
+</div>

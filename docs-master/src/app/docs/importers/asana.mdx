@@ -1,0 +1,82 @@
+---
+title: Asana
+description: داده‌های Asana رو به planooo منتقل کن.
+---
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+# انتقال داده‌های Asana به planooo
+
+با ایمپورتر Asana خیلی راحت می‌تونی issueها، وضعیت‌ها، لیبل‌ها، اولویت‌ها و اطلاعات کاربر رو از Asana به planooo بیاری و مدیریت پروژه‌هات رو بدون وقفه ادامه بدی.
+
+## ایمپورت از Asana
+
+> **نقش:** فقط ادمین‌های ورک‌اسپیس
+
+:::tip
+برای ایمپورت issue typeها از Asana، مطمئن شو قابلیت [Work item types](/core-concepts/issues/issue-types) تو پروژه planooo فعاله.
+:::
+
+برای ایمپورت issueهای Asana به پروژه planooo این مراحل رو برو:
+
+1. روی آیکون **∨** کنار اسم ورک‌اسپیس در سایدبار کلیک کن و **Workspace Settings** رو انتخاب کن.
+2. از پنل سمت راست **Imports** رو بزن و تو بخش Asana روی **Import** کلیک کن.
+   ![Import from Asana](https://media.docs.plane.so/importers/asana/import-asana.webp#center)
+3. تو صفحه **Asana to planooo Migration Assistant**، **Personal Access Token** خودت رو وارد کن تا planooo به اکانت Asana دسترسی داشته باشه.
+   ![Connect Asana](https://media.docs.plane.so/importers/asana/asana-plane-migration-assistant.webp#center)
+4. روی **Connect Asana** بزن تا حساب‌ها وصل بشن.
+5. زیر بخش **Imports** روی **Import** کلیک کن.
+   ![Import Asana](https://media.docs.plane.so/importers/asana/import-asana-data.webp#center)
+6. **پیکربندی planooo**  
+   پروژه planooo که می‌خوای داده‌ها رو توش بیاری انتخاب کن و **Next** رو بزن.
+   ![Configure Plane](https://media.docs.plane.so/importers/asana/configure-plane.webp#center)
+7. **پیکربندی Asana**  
+   ورک‌اسپیس و پروژه Asana که می‌خوای داده‌ها رو ازش بیاری انتخاب کن.
+   ![Configure Asana](https://media.docs.plane.so/importers/asana/configure-asana.webp#center)
+8. **نگاشت وضعیت‌ها**  
+   **Asana sections** رو به **planooo states** معادل وصل کن.
+   ![Map states](https://media.docs.plane.so/importers/asana/map-states.webp#center)
+9. **نگاشت اولویت‌ها**  
+   **Asana priorities** رو به **planooo priorities** معادل وصل کن. اگه معادلی نبود، تو لیست planooo گزینه **None** رو انتخاب کن.
+   ![Map priorities](https://media.docs.plane.so/importers/asana/map-priorities.webp#center)
+10. **خلاصه**  
+    نگاشت‌ها رو مرور کن و اگه لازم بود تغییر بده. با **Back** برگرد یا با **Confirm** مهاجرت رو شروع کن.
+    ![Review mappings](https://media.docs.plane.so/importers/asana/import-summary.webp#center)
+11. مهاجرت داده شروع می‌شه و بسته به تعداد issueها چند دقیقه طول می‌کشه.
+    ![Migration complete](https://media.docs.plane.so/importers/asana/import-complete.webp#center)
+12. بعد از اتمام، به **Work items** پروژه planooo برو و مطمئن شو داده‌ها درست وارد شدن.
+
+## موجودیت‌های ایمپورت‌شده
+
+خلاصه چیزهایی که از Asana به planooo منتقل می‌شن:
+
+| Asana                           | planooo                             | توضیحات                                                                                                                                         |
+| ------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Labels                          | Labels                              |                                                                                                                                                 |
+| Status                          | States                              |                                                                                                                                                 |
+| Issue priorities                | Priorities                          |                                                                                                                                                 |
+| Users                           | Users                               |                                                                                                                                                 |
+| Issues                          | Work items                          |                                                                                                                                                 |
+| Relations                       | Parent                              | فقط روابط والد-فرزند رو شامل می‌شه                                                                                                            |
+| Issue&nbsp;comments             | Work item&nbsp;comments             | شامل نام کاربری و زمان. اگه موقع مهاجرت userها رو ایمپورت نکنی، کامنت‌ها با اسم کسی که مهاجرت رو انجام داده ثبت می‌شن.                      |
+| Issue attachments               | Work item attachments               |                                                                                                                                                 |
+| Reporter                        | Created by                          |                                                                                                                                                 |
+| Created                         | Created at                          |                                                                                                                                                 |
+| Assignee                        | Assignees                           | اگه userها رو ایمپورت نکنی، این فیلد خالی می‌مونه.                                                                                              |
+| Issue types                     | Labels \| Prefix in Issue title     |                                                                                                                                                 |
+| Images in the Issue description | Images in the Work item description |                                                                                                                                                 |
+| Summary                         | Work item title                     |                                                                                                                                                 |
+| Start date                      | Start date                          |                                                                                                                                                 |
+| Due date                        | Due date                            |                                                                                                                                                 |
+| Linked Issues                   | Links                               | شامل بک‌لینک به issue اصلی Asana                                                                                                               |
+
+## همگام‌سازی Asana با planooo
+
+بعد از ایمپورت، اگه issue جدید یا آپدیت‌شده‌ای تو Asana باشه، می‌تونی راحت این تغییرات رو با planooo سینک کنی:
+
+1. به **Workspace settings** برو.
+2. از پنل سمت راست **Imports** رو انتخاب کن.
+3. کنار پروژه مورد نظر روی **Re run** کلیک کن.
+   ![Sync Asana](https://media.docs.plane.so/importers/asana/rerun-import.webp#center)
+
+</div>

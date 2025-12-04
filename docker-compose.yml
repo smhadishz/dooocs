@@ -81,7 +81,7 @@ services:
   # Documentation Site (Docusaurus)
   docs:
     build:
-      context: ../docs-master
+      context: ./docs-master
       dockerfile: Dockerfile
     ports:
       - "3001:80"

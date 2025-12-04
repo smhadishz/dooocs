@@ -1,0 +1,55 @@
+---
+title: وابستگی‌ها در تایم‌لاین
+hide_title: true
+description: تو planooo وابستگی‌های تصویری بین کارها بساز و مدیریت کن.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>وابستگی کارها رو تصویری تنظیم کن</h1>
+  <Tags tags={[{ name: "Pro", link: "https://planooo.so/pricing", additionalClass: "pro" }]} />
+</div>
+
+با قابلیت وابستگی، مدیریت کارهای مرتبط خیلی راحت‌تر شده. این ویژگی یه نمای شفاف و سطح بالا از روابط کارها می‌ده و سریع می‌فهمی کدوم کار به کدوم وابسته‌ست. اینطوری بهتر برنامه‌ریزی می‌کنی، منابع رو بهینه‌تر تخصیص می‌دی و همیشه حواست به کارهای کلیدی هست. با پیگیری وابستگی‌ها، گره‌ها رو پیدا می‌کنی، از تأخیر جلوگیری می‌کنی و پروژه رو روی روال نگه می‌داری.
+
+## کانکتورهای تایم‌لاین
+
+:::info
+برای اینکه وابستگی‌ها تو چیدمان تایم‌لاین نمایش داده بشن، باید برای آیتم‌ها **Start date** و **Due date** تعیین کنی.
+:::
+
+تو چیدمان تایم‌لاین، خیلی راحت می‌تونی با کشیدن کانکتور از یه کار به کار دیگه، وابستگی بسازی. بعد از ساخت وابستگی، یه خط بین کارها ظاهر می‌شه که ارتباط رو نشون می‌ده. اگه وابستگی نقض بشه (مثلاً زمان‌بندی درست نباشه)، خط قرمز می‌شه تا راحت مشکل رو ببینی.
+
+![Timeline dependencies](https://media.docs.plane.so/issues/timeline-dependencies.webp#center)
+
+:::tip
+وقتی کارها رو تو تایم‌لاین جابجا می‌کنی، کارهای وابسته هم خودکار هماهنگ می‌شن.
+:::
+
+planooo سه نوع وابستگی اصلی رو پشتیبانی می‌کنه:
+
+- **Finish-to-Start (FS)**  
+  کار B تا وقتی کار A تموم نشه، نمی‌تونه شروع بشه. این با رابطه Blocking (A داره B رو مسدود می‌کنه) یا Blocked by (B توسط A مسدود شده) نشون داده می‌شه. اگه تاریخ شروع B زودتر از تاریخ پایان A باشه، خط قرمز می‌شه تا تضاد رو نشون بده.
+
+  ![Finish to start](https://media.docs.plane.so/issues/finish-to-start.webp#center)
+
+- **Start-to-Start (SS)**  
+  تو این حالت، کار B تا وقتی کار A شروع نشه، نمی‌تونه شروع بشه؛ اما بعدش هر دو می‌تونن همزمان پیش برن. این با رابطه Starts before (A زودتر از B شروع می‌شه) یا Starts after (B بعد از A شروع می‌شه) نشون داده می‌شه. اگه تاریخ شروع B زودتر از A باشه، خط قرمز می‌شه.
+
+  ![Start to start](https://media.docs.plane.so/issues/start-to-start.webp#center)
+
+- **Finish-to-Finish (FF)**  
+  کار B تا وقتی کار A تموم نشه، نمی‌تونه تموم بشه؛ هرچند هر دو می‌تونن همزمان پیش برن. این با رابطه Finishes Before (A زودتر از B تموم می‌شه) یا Finishes After (B بعد از A تموم می‌شه) نشون داده می‌شه. اگه تاریخ پایان B زودتر از A باشه، خط قرمز می‌شه.
+
+  ![Finish to finish](https://media.docs.plane.so/issues/finish-to-finish.webp#center)
+
+## روابط وابستگی
+
+می‌تونی با ویژگی **Relations** هم بین آیتم‌ها وابستگی بسازی. اما برای اینکه کانکتورها تو تایم‌لاین نمایش داده بشن، باید **Start date** و **Due date** رو برای آیتم‌ها تنظیم کنی.
+
+![Dependency relations](https://media.docs.plane.so/issues/dependency-relations.webp#center)
+
+</div>

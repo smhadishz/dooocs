@@ -1,0 +1,76 @@
+---
+title: Work Item Templates
+hide_title: true
+description: Create and use Work Item Templates to standardize recurring tasks, save setup time, and ensure consistency with predefined fields and properties.
+---
+
+import Tags from "@site/src/components/Tags";
+
+<div style={{ direction: 'rtl', textAlign: 'right' }}>
+
+<div className="tag-wrapper">
+  <h1>ساخت آیتم کاری سریع‌تر با قالب‌ها</h1>
+  <Tags tags={[{ name: "Pro", additionalClass: "pro" }]} />
+</div>
+
+قالب آیتم کاری (Work Item Templates) بهت کمک می‌کنه جریان کارت رو استاندارد و سریع‌تر پیش ببری. با قالب‌ها می‌تونی ساختارهای آماده برای تسک‌های تکراری داشته باشی و به جای اینکه هر بار آیتم مشابه رو از صفر بسازی، فقط قالب رو انتخاب کنی و همه فیلدها و ویژگی‌ها از قبل برات آماده باشه. این کار کلی وقتت رو ذخیره می‌کنه و باعث می‌شه همه آیتم‌های کاری تیم یکدست و حرفه‌ای باشن.
+
+قالب‌ها برای تیم‌هایی عالیه که:
+
+- با تسک‌های تکراری و ساختار مشابه زیاد سروکار دارن
+- می‌خوان همه آیتم‌های کاری‌شون یکدست باشه
+- دوست دارن زمان ساخت تسک جدید رو کم کنن
+- باید مطمئن باشن همه اطلاعات لازم تو آیتم‌ها وارد می‌شه
+
+## ساخت قالب آیتم کاری
+
+1. به [تنظیمات پروژه](https://docs.plane.so/core-concepts/projects/overview#project-settings) برو.
+2. تب **Templates** رو از پنل سمت راست انتخاب کن.
+   ![Create work item template](https://media.docs.plane.so/templates/create-work-item-template.webp#center)
+3. بالا سمت راست روی **Create template** کلیک کن.
+4. از گزینه‌ها **Work Item template** رو انتخاب کن.
+   ![Add template details](https://media.docs.plane.so/templates/add-template-details.webp#center)
+5. جزئیات قالب رو وارد کن:
+   - یه اسم واضح و توصیفی برای قالب بذار.
+   - توضیح بده این قالب چه زمانی و چطور باید استفاده بشه.
+   - هر فیلد پیش‌فرضی که می‌خوای (مثل فرمت عنوان، توضیح و ...) رو پر کن.
+   - ویژگی‌هایی مثل Labels، Assignees و Modules رو تنظیم کن.
+   - می‌تونی آیتم‌های کاری زیرمجموعه (sub-work items) هم تعریف کنی تا با ساخت آیتم اصلی، این‌ها هم خودکار ساخته بشن و تسک‌های پیچیده رو از همون اول ساختارمند کنی.
+6. روی **Create work item template** بزن تا قالب ذخیره بشه.
+
+## استفاده از قالب آیتم کاری
+
+وقتی قالب ساختی، هر وقت خواستی آیتم کاری جدید بسازی می‌تونی ازش استفاده کنی:
+![Use Template when creating work items](https://media.docs.plane.so/templates/use-template-work-items.webp#center)
+
+1. تو پروژه‌ات به بخش **Work Items** برو.
+2. روی دکمه **+** کلیک کن تا آیتم کاری جدید بسازی.
+3. نوع آیتم کاری رو انتخاب کن.
+4. روی آیکون قالب‌ها کلیک کن و از منوی بازشده قالب مورد نظرت رو انتخاب کن.
+5. آیتم جدیدت با همه اطلاعات قالب از قبل پر می‌شه.
+6. هر تغییری لازم داشتی برای شخصی‌سازی آیتم انجام بده.
+7. روی **Save** بزن.
+
+یا اینکه از صفحه تنظیمات قالب‌ها:
+
+![Use Template in project settings](https://media.docs.plane.so/templates/use-template-in-settings.webp#center)
+
+1. قالب مورد نظرت رو تو لیست پیدا کن.
+2. روی **Use template** بزن.
+3. فوراً فرم ساخت آیتم کاری جدید با همه فیلدهای قالب باز می‌شه.
+
+## مدیریت قالب‌ها
+
+قالب‌هات رو از دو جا می‌تونی مدیریت کنی:
+
+- **قالب‌های سطح ورک‌اسپیس**: از **Workspace Settings > Templates**
+- **قالب‌های سطح پروژه**: از **Project Settings > Templates**
+
+از هر دو جا می‌تونی:
+
+- همه قالب‌های موجود رو ببینی
+- قالب جدید بسازی
+- از قالب‌های موجود استفاده کنی
+- قالب‌ها رو ویرایش یا حذف کنی
+
+</div>

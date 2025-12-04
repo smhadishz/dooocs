@@ -51,7 +51,7 @@ check_prerequisites() {
         error "Docker is not installed or not in PATH"
     fi
     
-    if ! command -v docker-compose &> /dev/null; then
+    if ! command -v docker compose &> /dev/null; then
         error "Docker Compose is not installed or not in PATH"
     fi
     
@@ -78,9 +78,9 @@ create_backup() {
     BACKUP_FILE="$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S).tar.gz"
     
     # Backup database
-    if docker-compose -f "$COMPOSE_FILE" ps mysql | grep -q "Up"; then
+    if docker compose -f "$COMPOSE_FILE" ps mysql | grep -q "Up"; then
         log "Backing up database..."
-        docker-compose -f "$COMPOSE_FILE" exec -T mysql mysqldump -u wordpress -p"${MYSQL_PASSWORD:-wordpress_password}" wordpress > "$BACKUP_DIR/db-backup-$(date +%Y%m%d-%H%M%S).sql"
+        docker compose -f "$COMPOSE_FILE" exec -T mysql mysqldump -u wordpress -p"${MYSQL_PASSWORD:-wordpress_password}" wordpress > "$BACKUP_DIR/db-backup-$(date +%Y%m%d-%H%M%S).sql"
     fi
     
     # Backup volumes
@@ -95,14 +95,14 @@ create_backup() {
 # Pull latest images
 pull_images() {
     log "Pulling latest images..."
-    docker-compose -f "$COMPOSE_FILE" pull
+    docker compose -f "$COMPOSE_FILE" pull
     success "Images pulled successfully"
 }
 
 # Build custom images
 build_images() {
     log "Building custom images..."
-    docker-compose -f "$COMPOSE_FILE" build --no-cache
+    docker compose -f "$COMPOSE_FILE" build --no-cache
     success "Images built successfully"
 }
 
@@ -111,10 +111,10 @@ deploy_services() {
     log "Deploying services..."
     
     # Stop existing services
-    docker-compose -f "$COMPOSE_FILE" down
+    docker compose -f "$COMPOSE_FILE" down
     
     # Start services
-    docker-compose -f "$COMPOSE_FILE" up -d
+    docker compose -f "$COMPOSE_FILE" up -d
     
     # Wait for services to be healthy
     log "Waiting for services to be healthy..."
@@ -133,7 +133,7 @@ check_services_health() {
     services=("react-app" "wordpress" "mysql" "nginx-proxy")
     
     for service in "${services[@]}"; do
-        if docker-compose -f "$COMPOSE_FILE" ps "$service" | grep -q "Up"; then
+        if docker compose -f "$COMPOSE_FILE" ps "$service" | grep -q "Up"; then
             success "$service is running"
         else
             error "$service is not running"
@@ -146,15 +146,15 @@ post_deployment() {
     log "Running post-deployment tasks..."
     
     # Clear WordPress cache
-    if docker-compose -f "$COMPOSE_FILE" ps wordpress | grep -q "Up"; then
+    if docker compose -f "$COMPOSE_FILE" ps wordpress | grep -q "Up"; then
         log "Clearing WordPress cache..."
-        docker-compose -f "$COMPOSE_FILE" exec wordpress wp cache flush || warning "Could not clear WordPress cache"
+        docker compose -f "$COMPOSE_FILE" exec wordpress wp cache flush || warning "Could not clear WordPress cache"
     fi
     
     # Update WordPress database
-    if docker-compose -f "$COMPOSE_FILE" ps wordpress | grep -q "Up"; then
+    if docker compose -f "$COMPOSE_FILE" ps wordpress | grep -q "Up"; then
         log "Updating WordPress database..."
-        docker-compose -f "$COMPOSE_FILE" exec wordpress wp core update-db || warning "Could not update WordPress database"
+        docker compose -f "$COMPOSE_FILE" exec wordpress wp core update-db || warning "Could not update WordPress database"
     fi
     
     success "Post-deployment tasks completed"
@@ -172,7 +172,7 @@ cleanup() {
 show_status() {
     log "Deployment Status:"
     echo "=================="
-    docker-compose -f "$COMPOSE_FILE" ps
+    docker compose -f "$COMPOSE_FILE" ps
     echo ""
     echo "Service URLs:"
     echo "- Main Site: http://localhost"
@@ -195,7 +195,7 @@ main() {
     show_status
     
     success "Deployment completed successfully!"
-    log "Check the logs with: docker-compose -f $COMPOSE_FILE logs -f"
+    log "Check the logs with: docker compose -f $COMPOSE_FILE logs -f"
 }
 
 # Handle script arguments
