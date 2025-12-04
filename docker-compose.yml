@@ -84,13 +84,13 @@ services:
       context: ./docs-master
       dockerfile: Dockerfile
     ports:
-      - "3001:80"
+      - "3001:8080"
     container_name: planooo-docs
     restart: unless-stopped
     networks:
       - planooo-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
       interval: 30s
       timeout: 10s
       retries: 3
